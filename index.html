@@ -128,7 +128,7 @@ svg.ch text{fill:var(--mute)}
 .cardio select{margin:12px 0 10px}.cset{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 54px;gap:6px}
 .ctog{background:var(--field);border-radius:14px;font-weight:600;min-height:52px}.ctog.run{background:var(--ink);color:var(--dark)}
 .cardio .ok svg{display:block;stroke:var(--mute)}.cardio.on .ok svg{stroke:#fff}.cardio #ctime{font-size:21px}.cardio .cnt{flex:none}
-#pmsg:not(:empty){margin-top:10px}
+#pmsg:not(:empty),#sperrm:not(:empty){margin-top:10px}
 #rest.um{background:var(--pri);color:#fff}#rest.um small{color:#ffe4d8}#rest.um #restx svg{stroke:#fff}
 .offd{padding:12px 16px;background:none}.offr{display:flex;justify-content:space-between;align-items:center;gap:12px}.offr b{font-weight:600}.offr .link{flex:none}
 .opts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}.opts button{background:var(--field);border-radius:99px;padding:0 16px;font-weight:600;font-size:15px}
@@ -529,8 +529,9 @@ $('today').addEventListener('click',()=>jump(today()));
 $('days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){const o=sid(),n=D.date+'_'+b.dataset.d,x=S.get(o);if(o!==n&&(x?x.cardio&&!nSets(x)&&!x.note:cd[o])&&!S.get(n)?.cardio){if(cd[o]){cd[n]=cd[o];delete cd[o];store.set('tl-cardio',cd)}if(x){const c=x.cardio;put('sessions/'+o,null);open(D.date,b.dataset.d);D.cardio=c;saveSession()}}open(D.date,b.dataset.d);drawTraining()}});
 /* Banner zum laufenden Training: jetzige Uebung, Pause seit dem letzten Satz, was danach kommt */
 let banOff=false;
-function banner(){
-  if(tab!=='training'||banOff||!plan||!D||D.date!==today()||resting())return null;
+const banner=()=>tab!=='training'||banOff?null:lauf();
+function lauf(){
+  if(!plan||!D||D.date!==today()||resting())return null;
   const L=exList().filter(x=>D.rows[x.id]),open=L.filter(x=>!full(x.id));if(!open.length||!L.some(x=>doneN(x.id)))return null;
   const x=open.find(x=>x.id===D.open)||open[0],k=L.indexOf(x),n=[...L.slice(k+1),...L.slice(0,k)].find(y=>!full(y.id)),R=D.rows[x.id],i=R.findIndex(r=>!r.ok);
   return{x,n,t:'Satz '+(i+1)+' von '+R.length+(R[i].w||x.mode==='reps'||x.mode==='bw'?', '+setTxt(x.mode,R[i]):'')}}
@@ -540,6 +541,21 @@ function tick(){
   const set=(i,t)=>{if($(i).textContent!==t)$(i).textContent=t};set('restn',b.x.name);set('rests',b.t);set('restd',b.n?'Danach '+b.n.name:'Letzte Übung');
   const s=Math.max(0,Math.floor((Date.now()-lastSet)/1000)),on=!!lastSet&&s<900,g=plan.rest||0,um=on&&g>0&&s>=g;$('restt').hidden=!on;$('rest').classList.toggle('um',um);if(!on)return;
   set('pause',Math.floor(s/60)+':'+p2(s%60));set('goal',g&&!um?'von '+Math.floor(g/60)+':'+p2(g%60):'');set('restl',um?'Pause um':'Pause')}
+/* Sperrbildschirm: beim Sperren oder Verlassen eine stille Mitteilung mit dem Stand. Nichts verlaesst das Geraet */
+let reg=null,notT=0;const NOT=!!window.LOGBUCH_APP&&'Notification'in window&&'serviceWorker'in navigator;
+if(NOT)navigator.serviceWorker.ready.then(r=>{reg=r;if(!document.hidden)weg()}).catch(()=>{});
+const sperrAn=()=>NOT&&store.get('tl-sperr')===true&&Notification.permission==='granted';
+const uhr=t=>{const d=new Date(t);return d.getHours()+':'+p2(d.getMinutes())+' Uhr'};
+const zeig=(t,b)=>reg?.showNotification(t,{body:b,tag:'training',silent:true,icon:'icon-192.png'});
+const weg=()=>reg?.getNotifications?.({tag:'training'}).then(l=>l.forEach(n=>n.close())).catch(()=>{});
+function sperr(){
+  if(!sperrAn()||Date.now()-notT<1500)return;const b=lauf();if(!b)return;notT=Date.now();
+  const alt=Date.now()-lastSet,ende=lastSet+(plan.rest||0)*1000,p=!lastSet||alt>9e5?'':plan.rest&&ende>Date.now()?'Pause bis '+uhr(ende+3e4):'Letzter Satz um '+uhr(lastSet);
+  zeig(b.x.name,[b.t,p,b.n?'Danach '+b.n.name:'Letzte Übung'].filter(Boolean).join('\n'))?.catch(()=>{})}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)sperr();else{notT=0;weg()}});addEventListener('pagehide',sperr);
+async function sperrSetzen(an){
+  let m='';if(an){try{const e=await Notification.requestPermission();if(e!=='granted'){an=false;m='Mitteilungen sind nicht erlaubt. Du kannst sie in den iPhone-Einstellungen unter Mitteilungen, Training einschalten.'}else{reg??=await navigator.serviceWorker.ready;await zeig('So sieht es aus','Übung, Pausenende und was danach kommt');m='Eine Probe ist gerade gekommen. Hake im Training einen Satz ab und sperre dann das Handy.'}}catch{an=false;m='Mitteilungen gehen auf diesem Gerät nicht.'}}else weg();
+  store.set('tl-sperr',an);if($('sperrs')){for(const q of $('sperrs').children)q.setAttribute('aria-pressed',(q.dataset.v==='1')===an);$('sperrm').textContent=m}}
 $('restgo').addEventListener('click',()=>{const b=banner();if(!b)return;if(D.open!==b.x.id){const o=D.open;D.open=b.x.id;if(o)redraw(o);redraw(b.x.id)}card(b.x.id).scrollIntoView({block:'start',behavior:'smooth'})});
 setInterval(tick,1000);
 $('restx').addEventListener('click',()=>{banOff=true;tick()});
@@ -852,6 +868,7 @@ const editor=(x,i,j)=>`<div class="pe"><label class="f">Übung<input data-k="nam
 let openW=null,replan=false;
 const restCard=w=>{const o=openW===w,ch=(src,t)=>`<button type="button" data-a="mk" data-src="${esc(src)}">${esc(t)}</button>`;return `<div class="card offd" data-wd="${w}"><div class="offr"><span><b>${WDL[w]}</b><br><span class="mute">Ruhetag</span></span><button type="button" class="link" data-a="plus" aria-expanded="${o}">${o?'Abbrechen':'Training anlegen'}</button></div>${o?`<div class="opts">${ch('','Leer anlegen')}${(plan.off||[]).map(d=>ch(d.key,d.name+' zurückholen')).join('')}${plan.days.map(d=>ch(d.key,'Kopie von '+d.name)).join('')}</div>`:''}</div>`};
 const restTxt=v=>v?Math.floor(v/60)+':'+p2(v%60)+' min':'Ohne';
+const sperrHtml=()=>!APP?'':`<div class="card"><h2>Sperrbildschirm</h2><p class="mute" style="margin:6px 0 12px">${NOT?'Sperrst du beim Training das Handy, erscheint eine Mitteilung mit Übung, Pausenende und nächster Übung.':'Mitteilungen gehen erst ab iOS 16.4 und nur in der App vom Home-Bildschirm.'}</p>${NOT?`<div class="seg" id="sperrs">${[[1,'An'],[0,'Aus']].map(([v,t])=>`<button type="button" data-a="sperr" data-v="${v}" aria-pressed="${sperrAn()===!!v}">${t}</button>`).join('')}</div><p class="mute" id="sperrm" aria-live="polite"></p>`:''}</div>`;
 const restHtmlP=()=>`<div class="card"><h2>Pause zwischen Sätzen</h2><p class="mute" style="margin:6px 0 12px">Nach jedem abgehakten Satz läuft die Zeit. Ist deine Pause um, wird die Anzeige orange.</p><div class="step"><button type="button" data-a="rest" data-s="-15" aria-label="Pause verkürzen">−</button><output id="prest">${restTxt(plan.rest)}</output><button type="button" data-a="rest" data-s="15" aria-label="Pause verlängern">+</button></div></div>`;
 /* Trainingstag anlegen, zurueckholen oder kopieren */
 function makeDay(w,src){
@@ -866,7 +883,7 @@ function drawPlan(){
   dataInfo();$('pout').hidden=!plan;$('pread').hidden=!APP;$('dundo').hidden=!store.get('tl-plan-alt');
   if(!plan){$('plan').innerHTML='<div class="card empty" style="padding:20px"><h2>Noch kein Plan</h2><p class="mute">Lege vier Trainingstage an oder lies unten deine Daten ein.</p><button type="button" class="btn" data-a="new">Plan anlegen</button></div>';return}
   const dayCard=(d,i)=>`<div class="card" data-day="${i}"><div class="row" style="flex-wrap:nowrap;margin-bottom:12px"><select data-k="wd" id="d${i}w" style="flex:0 0 76px" aria-label="Wochentag">${WD.map((w,k)=>`<option value="${k}"${k===d.wd?' selected':''}>${w}</option>`).join('')}</select><input data-k="dn" id="d${i}n" autocomplete="off" value="${esc(d.name)}" aria-label="Name des Tages" style="font-weight:600"></div>${d.ex.map((x,j)=>{const o=openP===i+'-'+j;return `<div data-ex="${j}"><button type="button" class="pr0" data-a="edit" aria-expanded="${o}">${esc(x.name)}<span>${esc(exLine(x))}</span>${CHEV}</button>${o?editor(x,i,j):''}</div>`}).join('')}<button type="button" class="btn q" data-a="add" style="margin-top:10px;width:100%">Übung hinzufügen</button>${plan.days.length>1?'<button type="button" class="link" data-a="free" style="margin-top:8px">Zum Ruhetag machen</button>':''}</div>`;
-  $('plan').innerHTML=WD.map((_,w)=>plan.days.map((d,i)=>d.wd===w?dayCard(d,i):'').join('')||restCard(w)).join('')+restHtmlP()+`<div class="card"><h2>Gewichtsweste</h2><p class="mute" style="margin:6px 0 10px">Startwert für die letzte Woche im Monat. Beim Training stellst du das Zusatzgewicht frei ein, und nächstes Mal wird dein letzter Wert vorgeschlagen.</p><input id="pv" data-k="vest" inputmode="decimal" autocomplete="off" value="${val(plan.vest||0)}" aria-label="Weste in kg"></div>`;
+  $('plan').innerHTML=WD.map((_,w)=>plan.days.map((d,i)=>d.wd===w?dayCard(d,i):'').join('')||restCard(w)).join('')+restHtmlP()+sperrHtml()+`<div class="card"><h2>Gewichtsweste</h2><p class="mute" style="margin:6px 0 10px">Startwert für die letzte Woche im Monat. Beim Training stellst du das Zusatzgewicht frei ein, und nächstes Mal wird dein letzter Wert vorgeschlagen.</p><input id="pv" data-k="vest" inputmode="decimal" autocomplete="off" value="${val(plan.vest||0)}" aria-label="Weste in kg"></div>`;
 }
 const savePlan=()=>put('plan/current',JSON.parse(JSON.stringify(plan)));
 $('plan').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;const v=e.target.value,i=e.target.closest('[data-day]')?.dataset.day,w=e.target.closest('[data-ex]'),j=w?.dataset.ex,d=plan.days[i];
@@ -875,6 +892,7 @@ $('plan').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;c
   savePlan()});
 $('plan').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
   if(a==='plus'){const w=+b.closest('[data-wd]').dataset.wd;openW=openW===w?null:w;drawPlan();return}
+  if(a==='sperr'){sperrSetzen(b.dataset.v==='1');return}
   if(a==='rest'){plan.rest=Math.max(0,Math.min(600,(plan.rest||0)+ +b.dataset.s));$('prest').textContent=restTxt(plan.rest);savePlan();return}
   if(a==='mk'){const d=makeDay(+b.closest('[data-wd]').dataset.wd,b.dataset.src);savePlan();drawPlan();$('d'+plan.days.indexOf(d)+'n').closest('.card').scrollIntoView({block:'nearest'});return}
   if(a==='free'){const w=plan.days[b.closest('[data-day]').dataset.day].wd;freeDay(+b.closest('[data-day]').dataset.day);savePlan();drawPlan();document.querySelector(`#plan [data-wd="${w}"]`)?.scrollIntoView({block:'nearest'});return}
