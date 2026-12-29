@@ -395,7 +395,7 @@ function drawVerlauf(){
   drawYear();
   const L=logs().filter(d=>d.date>=from()),sum=L.reduce((a,d)=>a+sesVol(d),0),big=sum>=10000;
   $('total').textContent=big?nf(sum/1000,1):nf(sum);$('totalu').textContent=big?'Tonnen':'kg';
-  $('totals').textContent=!L.length?'Noch keine Einheit im Logbuch':sum>=2200?`So viel wie ${nf(sum/1100)} Kleinwagen zu je 1,1 t`:'Seit '+dshort(L[0].date);$('t-n').textContent=L.length;$('t-avg').textContent=nf(L.length?sum/L.length:0);
+  $('totals').textContent=!L.length?'Noch keine Einheit im Logbuch':thing(sum)?`Du hast ${thing(sum).txt} gestemmt`:'Seit '+dshort(L[0].date);$('t-n').textContent=L.length;$('t-avg').textContent=nf(L.length?sum/L.length:0);
   seg('range',{3:'3 Monate',6:'6 Monate',all:'Alles'},range);
   const now=monday(new Date()),first=L.length?monday(day(L[0].date)):now,wk=Math.round((now-first)/6048e5)+1,mon=wk>30,B=[];
   if(mon)for(let d=new Date(first.getFullYear(),first.getMonth(),1);d<=new Date();d=new Date(d.getFullYear(),d.getMonth()+1,1))B.push({t:+d,e:+new Date(d.getFullYear(),d.getMonth()+1,1),v:0,l:d.toLocaleDateString('de-DE',{month:'short',year:'2-digit'})});
@@ -436,7 +436,9 @@ const pl=(n,a,b)=>nf(n)+' '+(n===1?a:b),dlong=s=>day(s).toLocaleDateString('de-D
 const kgs=v=>v>=10000?[v/1000,1,'Tonnen']:[v,0,'kg'],kgTxt=v=>{const[a,b,c]=kgs(v);return nf(a,b)+' '+c};
 const nSets=d=>Object.values(d.ex||{}).reduce((a,e)=>a+e.sets.length,0);
 const years=()=>[...new Set(all().filter(nSets).map(d=>d.date.slice(0,4)))].reverse();
-const THINGS=[[150000,'Blauwal','Blauwale','150 t'],[6000,'Elefant','Elefanten','6 t'],[1100,'Kleinwagen','Kleinwagen','1,1 t'],[480,'Konzertflügel','Konzertflügel','480 kg']];
+/* Vergleiche: ab kg, einer (Akkusativ), mehrere, Name, Gewicht. Abgerundet, damit es nie zu viel verspricht */
+const THINGS=[[480,'einen Konzertflügel','Konzertflügel','Konzertflügel','480 kg'],[1100,'einen Kleinwagen','Kleinwagen','Kleinwagen','1,1 t'],[2000,'ein Nashorn','Nashörner','Nashorn','2 t'],[6000,'einen Elefanten','Elefanten','Elefant','6 t'],[12000,'einen Linienbus','Linienbusse','Linienbus','12 t'],[60000,'einen Kampfpanzer','Kampfpanzer','Kampfpanzer','60 t'],[84000,'eine Lokomotive','Lokomotiven','Lokomotive','84 t'],[150000,'einen Blauwal','Blauwale','Blauwal','150 t'],[204000,'die Freiheitsstatue','Freiheitsstatuen','Freiheitsstatue ohne Sockel','204 t'],[420000,'die Raumstation ISS','Raumstationen','Raumstation ISS','420 t'],[570000,'einen vollbeladenen Airbus A380','vollbeladene Airbus A380','Airbus A380, vollbeladen','570 t'],[2000000,'ein Space Shuttle beim Start','Space Shuttles beim Start','Space Shuttle beim Start','2.000 t'],[2900000,'eine vollgetankte Mondrakete','vollgetankte Mondraketen','Mondrakete Saturn V, vollgetankt','2.900 t'],[10100000,'den Eiffelturm','Eiffeltürme','Eiffelturm','10.100 t']];
+const thing=v=>{const i=THINGS.filter(t=>v>=t[0]).length-1;if(i<0)return null;const t=THINGS[i],k=Math.floor(v/t[0]);return{txt:k===1?t[1]:nf(k)+' '+t[2],name:t[3],kg:t[4],next:THINGS[i+1]}};
 function facts(y){
   const A=all().filter(d=>d.date.startsWith(y)&&nSets(d)),L=A.filter(d=>d.kind!=='stand'),N=exNames(),f={y,n:L.length,sum:0,sets:0,reps:0,records:0,months:Array(12).fill(0),wd:Array(7).fill(0)},V={},P={},B={},weeks=new Set();
   for(const d of L){const v=sesVol(d),dt=day(d.date);f.sum+=v;f.sets+=nSets(d);f.months[dt.getMonth()]+=v;f.wd[(dt.getDay()+6)%7]++;weeks.add(iso(monday(dt)));if(!f.top||v>f.top.v)f.top={v,d};
@@ -461,11 +463,12 @@ const side=m=>m==='pair'?' je Seite':'';
 function slides(f){
   const o=[],h=t=>`<h2 tabindex="-1">${esc(t)}</h2>`,p=t=>t?`<p>${esc(t)}</p>`:'';
   o.push(h('Dein Jahr im Training')+`<div class="wbig">${f.y}</div>`+p(f.n?`${pl(f.n,'Einheit','Einheiten')} im Logbuch, die erste am ${dlong(f.first)}.`+(f.open?' Stand heute.':''):'Geloggt hast du in diesem Jahr noch nichts. Deine alten Werte erzählen aber schon etwas.'));
-  if(f.sum>0){const t=THINGS.find(t=>f.sum>=t[0]),k=t&&Math.round(f.sum/t[0]);o.push(h('So viel hast du bewegt')+bigN(...kgs(f.sum))+p(t?(k===1?`So schwer wie ein ${t[1]} mit rund ${t[3]}.`:`So schwer wie ${nf(k)} ${t[2]} zu je rund ${t[3]}.`):'')+p(`Im Schnitt ${nf(f.sum/f.n)} kg pro Einheit.`))}
+  if(f.sum>0){o.push(h('So viel hast du bewegt')+bigN(...kgs(f.sum))+p(`Im Schnitt ${nf(f.sum/f.n)} kg pro Einheit.`));
+    const t=thing(f.sum);if(t)o.push(h(f.open?'Dieses Jahr hast du':f.y+' hast du')+`<div class="wbig t">${esc(t.txt)}</div><p style="font:700 25px/1.2 var(--round);color:#fff">gestemmt.</p>`+rows([[t.name,t.kg,'Ungefähres Gewicht'],...(f.open&&t.next?[['Nächste Stufe',t.next[4],t.next[3]+', noch '+kgTxt(t.next[0]-f.sum)]]:[])]))}
   if(f.n)o.push(h('So oft warst du da')+bigN(f.n,0,f.n===1?'Einheit':'Einheiten')+rows([['Längste Serie',pl(f.streak,'Woche','Wochen'),'Wochen am Stück mit mindestens einer Einheit'],...(f.fav>=0?[['Häufigster Trainingstag',['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'][f.fav],pl(f.wd[f.fav],'Einheit','Einheiten')]]:[])]));
   if(f.sets)o.push(h('Wiederholung für Wiederholung')+bigN(f.reps,0,'Wdh.')+p(`Verteilt auf ${pl(f.sets,'Satz','Sätze')}.`));
   if(f.months.filter(Boolean).length>1){const m=Math.max(...f.months),k=f.months.indexOf(m);o.push(h(`Dein stärkster Monat war der ${new Date(+f.y,k,1).toLocaleDateString('de-DE',{month:'long'})}`)+`<div class="wm" role="img" aria-label="Bewegtes Gewicht pro Monat, höchster Wert ${kgTxt(m)}">${f.months.map((v,i)=>`<div class="${i===k?'top':''}"><i style="height:${v/m*170}px"></i>${'JFMAMJJASOND'[i]}</div>`).join('')}</div>`+p(`${kgTxt(m)} in einem Monat.`))}
-  if(f.n>1&&f.top.v>0)o.push(h('Deine stärkste Einheit')+bigN(f.top.v,0,'kg')+p(`${f.top.d.dayName||'Training'} am ${dlong(f.top.d.date)}, ${pl(nSets(f.top.d),'Satz','Sätze')}.`));
+  if(f.n>1&&f.top.v>0)o.push(h('Deine stärkste Einheit')+bigN(f.top.v,0,'kg')+p(`${f.top.d.dayName||'Training'} am ${dlong(f.top.d.date)}, ${pl(nSets(f.top.d),'Satz','Sätze')}.`)+(thing(f.top.v)?p(`Allein an dem Tag hast du ${thing(f.top.v).txt} gestemmt.`):''));
   if(f.most.length>1)o.push(h('Hier kam das meiste Gewicht zusammen')+rows(f.most.map(x=>[x.name,kgTxt(x.v)])));
   if(f.up.length)o.push(h('Deine größten Fortschritte')+rows(f.up.map(x=>[x.name,'+'+x.pc+' %',`Von ${setTxt(x.mode,x.s0)} auf ${setTxt(x.mode,x.s)}`+side(x.mode)]))+p('Verglichen ist das geschätzte Maximum, erster gegen besten Eintrag des Jahres.'));
   if(f.heavy)o.push(h('Dein schwerster Satz')+`<div class="wbig t">${esc(f.heavy.name)}</div>`+bigN(f.heavy.s.w,2,'kg'+side(f.heavy.mode))+p(`${pl(f.heavy.s.r,'Wiederholung','Wiederholungen')}, Eintrag vom ${dlong(f.heavy.date)}.`));
@@ -481,7 +484,7 @@ function drawCard(f){
   let l=g.createLinearGradient(0,0,500,1920);l.addColorStop(0,'#1268d2');l.addColorStop(.55,'#07285f');l.addColorStop(1,'#05122d');g.fillStyle=l;g.fillRect(0,0,1080,1920);
   for(const[r,a]of[[760,.07],[640,.06],[300,.09],[90,.2]]){g.fillStyle=`rgba(150,205,255,${a})`;g.beginPath();g.arc(1000,240,r,0,7);g.fill()}
   T('Mein Trainingsjahr',80,190,58,'#dcebff');T(f.y,72,420,260,'#ffffff','left',900,800);
-  let y=500;if(f.sum>0){const[a,b,u]=kgs(f.sum);g.fillStyle='rgba(255,255,255,.16)';box(70,y,940,300,56);T('Bewegt',120,y+82,44,'#dcebff');T(nf(a,b)+' '+u,116,y+226,128,'#ffffff','left',840,800);y+=330}
+  let y=500;if(f.sum>0){const[a,b,u]=kgs(f.sum);g.fillStyle='rgba(255,255,255,.16)';const t=thing(f.sum),H=t?370:300;box(70,y,940,H,56);if(t)T('Das ist wie '+t.txt+' stemmen',120,y+312,42,'#dcebff','left',840,600);T('Bewegt',120,y+82,44,'#dcebff');T(nf(a,b)+' '+u,116,y+226,128,'#ffffff','left',840,800);y+=H+30}
   const R=cardRows(f),h=Math.min(150,(1760-y)/Math.max(1,R.length));for(const[a,b]of R){g.fillStyle='rgba(255,255,255,.11)';box(70,y,940,h-18,40);const m=y+(h-18)/2+17;T(b,962,m,52,'#ffffff','right',400);const w=g.measureText(b).width;T(a,118,m,44,'#dcebff','left',800-w,600);y+=h}
   T('Trainings-Logbuch',540,1852,40,'#b4c6e2','center',900,600);return c;
 }
