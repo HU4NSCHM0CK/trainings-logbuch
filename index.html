@@ -42,6 +42,7 @@ option{background:#141d33;color:#f4f8ff}
 .week i{width:6px;height:6px;border-radius:9px;background:transparent}
 .week .log i{background:var(--mark)}
 .week [aria-pressed=true]{background:var(--ink);color:#41587c}.week [aria-pressed=true] b{color:var(--dark)}.week [aria-pressed=true].log i{background:var(--pri)}
+.week .off:not([aria-pressed=true]){opacity:.55}
 .week .now:not([aria-pressed=true]) b{color:var(--mark)}
 .week svg,.chev{width:18px;height:18px;fill:none;stroke:var(--mute);stroke-width:2.500;stroke-linecap:round;stroke-linejoin:round}
 .chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:2px 16px;scrollbar-width:none}
@@ -50,7 +51,7 @@ option{background:#141d33;color:#f4f8ff}
 .chips [aria-pressed=true]{background:var(--ink);color:var(--dark)}
 .hero{background:linear-gradient(165deg,rgba(74,132,255,.26),rgba(74,132,255,.1));box-shadow:var(--edge);border-radius:var(--r);padding:16px}
 .hero p{color:#bccbe6;font-size:15px}
-.stats{display:grid;grid-template-columns:1.35fr .9fr 1fr;gap:12px}.stats p,.duo p{font-size:13px;margin-bottom:5px}.stats .num,.duo .num{font-size:32px;line-height:1;white-space:nowrap}.stats small,.duo small{font-size:15px}
+.stats{display:grid;grid-template-columns:1.35fr .9fr 1fr;gap:12px}#exs .stats{margin-top:14px}.stats.two{grid-template-columns:1fr 1.300fr}.stats p,.duo p{font-size:13px;margin-bottom:5px}.stats .num,.duo .num{font-size:32px;line-height:1;white-space:nowrap}.stats small,.duo small{font-size:15px}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
 #bar{display:block;width:100%;height:96px;margin:18px 0 2px}
 .big{font-size:64px;line-height:1;white-space:nowrap}.big small{font-size:21px}
@@ -195,6 +196,7 @@ html,body{height:100dvh}
 <section id="t-plan" hidden><div class="w">
   <h1>Plan</h1>
   <p class="mute">Übung antippen und ändern. Hast du sie schon geloggt, schlägt das Training die Werte vom letzten Mal vor.</p>
+  <p class="mute" id="offinfo"></p>
   <div id="plan" style="display:grid;gap:12px;grid-template-columns:minmax(0,1fr)"></div>
   <div class="card"><h2>Daten</h2>
     <p id="dinfo" class="mute" style="margin-top:6px"></p>
@@ -274,6 +276,17 @@ const curDay=()=>plan?.days.find(d=>d.key===D?.day);
 const sid=()=>D.date+'_'+D.day;
 const today=()=>iso(new Date());
 function dayFor(s){const l=logs().filter(d=>d.date===s).pop();if(l&&plan.days.some(d=>d.key===l.day))return l.day;const w=(day(s).getDay()+6)%7;return(plan.days.find(d=>d.wd===w)||plan.days.find(d=>d.wd>w)||plan.days[0])?.key}
+/* Ruhetag: Wochentag ohne Training im Plan, nichts geloggt und nicht bewusst zum Trainieren geoeffnet */
+let work=null;
+const wdOf=s=>(day(s).getDay()+6)%7,planned=s=>plan.days.find(d=>d.wd===wdOf(s));
+const resting=()=>work!==D.date&&!planned(D.date)&&!logs().some(d=>d.date===D.date);
+const longDay=s=>day(s).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
+function restHtml(){
+  let n=D.date,k=0;do n=iso(add(day(n),1));while(!planned(n)&&++k<7);
+  const d=planned(n),m=iso(monday(day(D.date))),e=iso(add(day(m),6)),W=logs().filter(x=>x.date>=m&&x.date<=e),la=d&&logs().filter(x=>x.day===d.key&&x.date<n).pop(),st=(l,v)=>`<div><p>${l}</p><div class="num">${v}</div></div>`,kg=v=>nf(v)+' <small>kg</small>';
+  return `<div class="hero"><h2>${m===iso(monday(new Date()))?'Diese Woche':'Woche ab '+day(m).toLocaleDateString('de-DE',{day:'numeric',month:'long'})}</h2><div class="stats two">${st('Einheiten',W.length+' / '+plan.days.length)}${st('Bewegt',kg(W.reduce((a,x)=>a+sesVol(x),0)))}</div></div>`
+    +(d?`<div class="card"><p class="mute">Nächstes Training, ${esc(longDay(n))}</p><h2 style="margin:6px 0 0">${esc(d.name)}</h2><div class="stats">${st('Übungen',d.ex.length)}${st('Sätze',d.ex.reduce((a,x)=>a+(+x.sets||1),0))}${st('Letztes Mal',la?kg(sesVol(la)):'–')}</div></div>`:'')
+    +`<button type="button" class="btn q" data-rest="1">${D.date<today()?'Training nachtragen':D.date===today()?'Heute trotzdem trainieren':'Trotzdem trainieren'}</button>`}
 function exList(){const doc=S.get(sid()),l=[...(curDay()?.ex||[])];for(const[id,e]of Object.entries(doc?.ex||{}))if(!l.some(x=>x.id===id))l.push({id,name:e.name,mode:e.mode,sets:e.sets.length,reps:'8',w:0});return l}
 const exOf=id=>exList().find(x=>x.id===id);
 function lastOf(id,vest){return logs().filter(d=>d.date<D.date&&d.ex?.[id]&&(vest===null||(d.ex[id].sets[0]?.w>0)===vest)).pop()?.ex[id]}
@@ -309,12 +322,13 @@ function exHtml(x){
 const card=id=>[...document.querySelectorAll('#exs .ex')].find(e=>e.dataset.x===id);
 function redraw(id){const c=card(id),x=exOf(id);if(c&&x){c.outerHTML=exHtml(x);marks()}}
 function drawWeek(){const m=monday(day(D.date)),L=new Set(logs().map(d=>d.date)),t=today(),ar=(n,l,p)=>`<button type="button" data-go="${iso(add(day(D.date),n))}" aria-label="${l}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg></button>`;
-  $('week').innerHTML=ar(-7,'Vorige Woche','M15 6l-6 6 6 6')+WD.map((w,i)=>{const d=add(m,i),s=iso(d);return `<button type="button" data-go="${s}" class="${L.has(s)?'log ':''}${s===t?'now':''}" aria-pressed="${s===D.date}" aria-label="${d.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})}${L.has(s)?', trainiert':''}">${w}<b>${d.getDate()}</b><i></i></button>`}).join('')+ar(7,'Nächste Woche','M9 6l6 6-6 6');
+  $('week').innerHTML=ar(-7,'Vorige Woche','M15 6l-6 6 6 6')+WD.map((w,i)=>{const d=add(m,i),s=iso(d);const off=!planned(s)&&!L.has(s);return `<button type="button" data-go="${s}" class="${L.has(s)?'log ':''}${off?'off ':''}${s===t?'now':''}" aria-pressed="${s===D.date}" aria-label="${d.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})}${L.has(s)?', trainiert':off?', Ruhetag':''}">${w}<b>${d.getDate()}</b><i></i></button>`}).join('')+ar(7,'Nächste Woche','M9 6l6 6-6 6');
   $('today').hidden=D.date===t}
 function drawTraining(){
-  $('hero').hidden=!plan||!D;if(!plan||!plan.days.length||!D)return;
+  const off=!!plan?.days.length&&!!D&&resting();$('hero').hidden=!plan||!D||off;$('days').hidden=off;if(!plan||!plan.days.length||!D)return;
+  if(off){$('dayname').textContent='Ruhetag';fitName();$('dayinfo').textContent=longDay(D.date);drawWeek();$('exs').innerHTML=restHtml();return}
   $('dayname').textContent=curDay()?.name||'Training';fitName();
-  $('dayinfo').textContent=day(D.date).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})+(vestWeek(D.date)&&exList().some(x=>x.vestReps)?', Westenwoche':'');
+  $('dayinfo').textContent=longDay(D.date)+(vestWeek(D.date)&&exList().some(x=>x.vestReps)?', Westenwoche':'');
   $('days').innerHTML=plan.days.map(x=>`<button type="button" data-d="${esc(x.key)}" aria-pressed="${x.key===D.day}">${esc(x.name)}</button>`).join('');
   const p=$('days').querySelector('[aria-pressed=true]');if(p)$('days').scrollLeft=p.offsetLeft-$('days').offsetLeft-16;
   drawWeek();
@@ -356,7 +370,7 @@ $('exs').addEventListener('click',e=>{
   if(a==='ok'){
     if(!r.ok&&!(r.r>0&&r.w>=0)){el.classList.add('bad');return}
     r.ok=!r.ok;if(r.ok){lastSet=Date.now();fresh=id+i;tick()}
-    saveSession();
+    saveSession();drawWeek();
     if(r.ok&&full(id)){D.open=nextOpen(id);redraw(id);if(D.open){redraw(D.open);card(D.open).scrollIntoView({block:'nearest'})}}
     else{el.classList.toggle('on',r.ok);b.setAttribute('aria-pressed',r.ok);const n=R.filter(r=>r.ok).length;c.classList.toggle('done',n===R.length);c.querySelector('.cnt').textContent=n+'/'+R.length}
   }else{const f=b.dataset.f,st=+b.dataset.s;change(x,i,f,Math.max(0,Math.round(((r[f]||0)+(a==='inc'?st:-st))*100)/100),true);if(r.ok)saveSession()}
@@ -364,6 +378,7 @@ $('exs').addEventListener('click',e=>{
 });
 /* Gewicht wandert in die folgenden offenen Saetze mit, solange sie gleich waren */
 function change(x,i,f,v,show){const R=D.rows[x.id],old=R[i][f],c=card(x.id),put1=(k,all)=>{R[k][f]=v;const el=c.querySelector(`.set[data-i="${k}"]`);el.classList.remove('bad');if(all)el.querySelector(`input[data-f=${f}]`).value=val(v)};put1(i,show);if(f==='w')for(let k=i+1;k<R.length&&!R[k].ok&&R[k].w===old;k++)put1(k,true)}
+$('exs').addEventListener('click',e=>{if(e.target.closest('[data-rest]')){work=D.date;touched=true;drawTraining();$('main').scrollTop=0;$('days').querySelector('[aria-pressed=true]')?.focus({preventScroll:true})}});
 $('exs').addEventListener('input',e=>{
   if(e.target.id==='note'){D.note=e.target.value.trim();touched=true;saveSession();return}
   const f=e.target.dataset.f,c=e.target.closest('.ex');if(!f||!c)return;const x=exOf(c.dataset.x),v=num(e.target.value);touched=true;
@@ -372,7 +387,7 @@ $('exs').addEventListener('input',e=>{
 });
 $('exs').addEventListener('change',e=>{if(e.target.dataset.f!=='extra')return;const x=exOf(e.target.closest('.ex').dataset.x);e.target.value=val(D.extra[x.id]);e.target.closest('.extra').querySelector('.t').innerHTML=extraTop(x)});
 $('exs').addEventListener('focusin',e=>e.target.closest('.step')&&e.target.select?.());
-const jump=s=>{if(!plan)return;touched=s!==today();D.open=undefined;open(s,dayFor(s));D.open=nextOpen();drawTraining()};
+const jump=s=>{if(!plan)return;work=null;touched=s!==today();D.open=undefined;open(s,dayFor(s));D.open=nextOpen();drawTraining()};
 $('week').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)jump(b.dataset.go)});
 $('today').addEventListener('click',()=>jump(today()));
 $('days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){open(D.date,b.dataset.d);drawTraining()}});
@@ -687,13 +702,14 @@ let openP=null;
 const exLine=x=>x.sets+' × '+x.reps+(x.mode==='bw'||x.mode==='reps'?'':', '+nf(x.w||0,2)+' kg');
 const editor=(x,i,j)=>`<div class="pe"><label class="f">Übung<input data-k="name" id="p${i}-${j}n" autocomplete="off" value="${esc(x.name)}"></label><label>Sätze<input data-k="sets" id="p${i}-${j}s" inputmode="numeric" autocomplete="off" value="${esc(x.sets)}"></label><label>Wdh.<input data-k="reps" id="p${i}-${j}r" autocomplete="off" value="${esc(x.reps)}"></label><label>${x.mode==='bw'?'Zusatz in kg':'Last in kg'}<input data-k="w" id="p${i}-${j}w" inputmode="decimal" autocomplete="off" value="${val(x.w||0)}"></label><label class="${x.mode==='bw'?'m':'f'}">Zählweise<select data-k="mode" id="p${i}-${j}m">${Object.entries(MODES).map(([k,t])=>`<option value="${k}"${k===x.mode?' selected':''}>${t}</option>`).join('')}</select></label>${x.mode==='bw'?`<label>Wdh. Weste<input data-k="vestReps" id="p${i}-${j}v" autocomplete="off" value="${esc(x.vestReps||'')}"></label>`:''}<div class="row"><button type="button" class="link" data-a="up">Nach oben</button><button type="button" class="link" data-a="del">Entfernen</button></div></div>`;
 function drawPlan(){
-  dataInfo();
+  dataInfo();offInfo();
   if(!plan){$('plan').innerHTML='<div class="card empty" style="padding:20px"><h2>Noch kein Plan</h2><p class="mute">Lege vier Trainingstage an oder lies unten deine Daten ein.</p><button type="button" class="btn" data-a="new">Plan anlegen</button></div>';return}
   $('plan').innerHTML=plan.days.map((d,i)=>`<div class="card" data-day="${i}"><div class="row" style="flex-wrap:nowrap;margin-bottom:12px"><select data-k="wd" id="d${i}w" style="flex:0 0 76px" aria-label="Wochentag">${WD.map((w,k)=>`<option value="${k}"${k===d.wd?' selected':''}>${w}</option>`).join('')}</select><input data-k="dn" id="d${i}n" autocomplete="off" value="${esc(d.name)}" aria-label="Name des Tages" style="font-weight:600"></div>${d.ex.map((x,j)=>{const o=openP===i+'-'+j;return `<div data-ex="${j}"><button type="button" class="pr0" data-a="edit" aria-expanded="${o}">${esc(x.name)}<span>${esc(exLine(x))}</span>${CHEV}</button>${o?editor(x,i,j):''}</div>`}).join('')}<button type="button" class="btn q" data-a="add" style="margin-top:10px;width:100%">Übung hinzufügen</button></div>`).join('')+`<div class="card"><h2>Gewichtsweste</h2><p class="mute" style="margin:6px 0 10px">Startwert für die letzte Woche im Monat. Beim Training stellst du das Zusatzgewicht frei ein, und nächstes Mal wird dein letzter Wert vorgeschlagen.</p><input id="pv" data-k="vest" inputmode="decimal" autocomplete="off" value="${val(plan.vest||0)}" aria-label="Weste in kg"></div>`;
 }
+const offInfo=()=>{const f=WD.filter((_,i)=>!plan?.days.some(d=>d.wd===i));$('offinfo').hidden=!plan;$('offinfo').innerHTML='<b style="color:var(--ink)">Ruhetage: '+(f.join(', ')||'keine')+'.</b> Das sind alle Wochentage ohne Training. Stellst du unten einen Wochentag um, passen sie sich an.'};
 const savePlan=()=>put('plan/current',JSON.parse(JSON.stringify(plan)));
 $('plan').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;const v=e.target.value,i=e.target.closest('[data-day]')?.dataset.day,w=e.target.closest('[data-ex]'),j=w?.dataset.ex,d=plan.days[i];
-  if(k==='vest'){if(num(v)>=0)plan.vest=num(v)}else if(k==='wd')d.wd=+v;else if(k==='dn')d.name=v;
+  if(k==='vest'){if(num(v)>=0)plan.vest=num(v)}else if(k==='wd'){d.wd=+v;offInfo()}else if(k==='dn')d.name=v;
   else{const x=d.ex[j];if(k==='sets'||k==='w'){const n=num(v);if(!(n>=0))return;x[k]=k==='sets'?Math.max(1,Math.min(12,Math.round(n))):n}else x[k]=v;if(k==='mode')drawPlan();else{const b=w.querySelector('.pr0');b.firstChild.textContent=x.name;b.querySelector('span').textContent=exLine(x)}}
   savePlan()});
 $('plan').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
