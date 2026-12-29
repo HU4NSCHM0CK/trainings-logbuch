@@ -9,14 +9,18 @@
 <meta name="apple-mobile-web-app-title" content="Training"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#081530"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <style>
-:root{--red:#2b70ea;--bg:#081530;--glass:linear-gradient(155deg,rgba(255,255,255,.15),rgba(255,255,255,.055) 55%,rgba(255,255,255,.08));--edge:inset 0 1px 0 rgba(255,255,255,.26),inset 0 0 0 1px rgba(255,255,255,.1);--card:rgba(255,255,255,.09);--field:rgba(255,255,255,.1);--ink:#f4f8ff;--mute:#b4c6e2;--line:rgba(255,255,255,.13);--mark:#74c7ff;--on-red:#e0edff;--dark:#0a1a38;--r:22px;--round:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,"Segoe UI",sans-serif}
+@font-face{font-family:Logbuch;font-weight:400 900;src:url(data:font/ttf;base64,AAEAAAAKAIAAAwAgT1MvMliYeswAAACsAAAAYGNtYXBVD1lZAAABDAAAAtxnbHlm9jXIkAAAA+gAABXQaGVhZCFbRA8AABm4AAAANmhoZWEFrAIUAAAZ8AAAACRobXR4UiIFXQAAGhQAAADkbG9jYQACv9AAABr4AAAA6G1heHAAPwAzAAAb4AAAACBuYW1lCiMhogAAHAAAAACucG9zdP+4ADIAABywAAAAIAAEAXECvAAFAAACigJYAAAASwKKAlgAAAFeADIBLAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAABMT0dCAEAAICGSA2b/fgAAA4wAggAAAAEAAAAAAuQC5AAAACAAAQAAAAEAAwABAAAADAAEAtAAAACwAIAABgAwACAAIQAlACcAKAApACsALAAtAC4ALwAwADEAMgAzADQANQA2ADcAOAA5ADoAQQBCAEMARABFAEYARwBIAEkASgBLAEwATQBOAE8AUABRAFIAUwBUAFUAVgBXAFgAWQBaAGEAYgBjAGQAZQBmAGcAaABpAGoAawBsAG0AbgBvAHAAcQByAHMAdAB1AHYAdwB4AHkAegCgALcAxADWANcA3ADkAPYA/CATICIgLyGS//8AAAAgACEAJQAnACgAKQArACwALQAuAC8AMAAxADIAMwA0ADUANgA3ADgAOQA6AEEAQgBDAEQARQBGAEcASABJAEoASwBMAE0ATgBPAFAAUQBSAFMAVABVAFYAVwBYAFkAWgBhAGIAYwBkAGUAZgBnAGgAaQBqAGsAbABtAG4AbwBwAHEAcgBzAHQAdQB2AHcAeAB5AHoAoAC3AMQA1gDXANwA5AD2APwgEyAiIC8hkv//ABgADgARAAkADAAMAAb//QAA//oABP/R/9H/0f/R/9H/0f/R/9H/0f/R//D/yv/N/83/zf/N/83/zf/N/83/zf/N/83/zf/N/83/zf/N/83/zf/N/83/tv/M/7X/tf/K/6r/rf+t/63/rf+t/63/rf+t/63/rf+t/63/rf+t/63/rf+t/63/rf+t/5b/rP+V/5X/qv+Y/3X/Yf9Q/1v/S/9B/zD/K+Ab4AngCd6lAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABADwAAAG4AuQAAwAAAQEBAQA8AAABfAAAAAAC5AAA/RwAAAACABkAAAGGAuQACwAXAAABAAEBAAEBAAEBAAEBAAEBAAEBAAEBAAEAGQAAAI8ATwCPAAAAAAAA/3H/sf9xAAAAj//qAAAAAAAAABYATwAWAAAAAAAA/+oCVQCPAAAAAAAA/3H+Ov9xAAAAAAAAAI8B2gAA/+n+QP/pAAAAAAAAABcBwAAXAAAAAQAZAAAA6QLkAAYAAAEBAQEBAQEAGQBXAHkAAP+HAAD/qQJ3AG0AAP0cAAACQQAAAAAAAAEAGQAAAYYC5AAYAAABAAEBAAEBAAEBAQEBAQEAAQEAAQEAAQEBABkAAACPAE8AjwAAAAAAAP/R/0MA7AAA/pMAAADnAA0AAAAAAAD/6v+x/+oAAAAA/4cCaQB7AAAAAAAA/3H/cf+7/8z/LgAA/4UAAACPAQoADwAUAJYAFwAAAAAAAP/p/5sAAAAAAQAZAAABhgLkACYAAAEAAQEAAQEAAQEBAAEBAAEBAAEBAQEAAQEAAQEBAQEBAAEBAAEBAQAZAAAAjwBKAI8AAAAAAAD/7//uABQAFAAAAAAAAP9x/7H/cQAAAAAAeQAAAAAAFgBPABYAAAAA/4gAAAB4AAAAAP/q/7H/6gAAAAD/hwJzAHEAAAAAAAD/cf9s/93/7f/s/+z/7P/e/2L/cQAAAAAAAABxAHIAAP+v/+kAAAAAAAAAFwCnAAAAcgAAAKcAFwAAAAAAAP/p/68AAAAAAAACABkAAAGYAuQACgANAAABAQEBAQEBAQEBAQEBAQCyALoAAAAsAAD/1AAA/4cAAP8mAAAA2v+ZAGcC5AAA/mIAAP+KAAD/MAAAANAAAAB2ARf+6QAAAAAAAQAZAAABhgLkABkAAAEBAQEBAQABAQABAQABAQEBAAEBAAEBAAEBABkBWQAA/yAAAAB6AHoAAAAAAAD/cf+x/3EAAAAAAHkAAAAAABYATwAWAAAAAAAA/+r/IgLkAAD/hQAA/3oAAAAA/3H/O/9xAAAAAAAAAG0AbAAA/7n/6QAAAAAAAAAXAMoAFgAAAAAAAgAZAAABhgLkABcAIwAAAQABAQABAQEBAAEBAAEBAQABAQABAQABAQABAQABAQABAQABABkAAACPAE8AjwAAAAD/hwAAAAD/6v+x/+oAAAAAAHoAegAAAAAAAP9x/7H/cQAAAI//6gAAAAAAAAAWAE8AFgAAAAAAAP/qAlUAjwAAAAAAAP+P/44AAABRABcAAAAAAAD/6f9+AAAAAP9x/07/cQAAAAAAAACPAM8AAP/q/0r/6QAAAAAAAAAXALYAFgAAAAEAGQAAAXcC5AAGAAABAQEBAQEBABkBXgAA/5L/dwBt/ywC5AAA/2f9tQAAAmkAAAAAAAADABkAAAGGAuQAGQAlADEAAAEAAQEAAQEAAQEBAAEBAAEBAAEBAAEBAQABAQABAQABAQABAQABAQABAQABAQABAQABAB4AAACPAEUAjwAAAAAAAP/v/+4AFAAUAAAAAAAA/3H/sf9xAAAAAAAAABMAFP/v/+8AAACK/+oAAAAAAAAAFgBPABYAAAAAAAD/6v+x/+oAAAAAAAAAFgBPABYAAAAAAAD/6gJVAI8AAAAAAAD/cf9s/93/7f/s/+z/7P/e/2L/cQAAAAAAAACPAJ4AIgAUABQAFAATACMAqAAA/+n/b//qAAAAAAAAABYAkQAXAAD+0AAA/+r/b//pAAAAAAAAABcAkQAWAAAAAgAZAAABhgLkABcAIwAAAQABAQABAQEBAAEBAAEBAQABAQABAQABAQABAQABAQABAQABAYYAAP9x/7H/cQAAAAAAeQAAAAAAFgBPABYAAAAA/4b/hgAAAAAAAACPAE8AjwAA/3EAFgAAAAAAAP/q/7H/6gAAAAAAAAAWAI//cQAAAAAAAABxAHIAAP+v/+kAAAAAAAAAFwCCAAAAAACPALIAjwAAAAAAAP9x/zEAAAAWALYAFwAAAAAAAP/p/0r/6gAAAAIAGQAAAaoC5AAHAAoAAAEBAQEBAQEBAQEBABkAggCNAIL/hf/n/5f/5wBN/94ARAAAAuQAAP0cAAAAjwAA/3EBt/9AAAAAAAEAGQAAAaoC5AAGAAABAQEBAQEBABkAewBNAE4Ae/9+/3MC5AAA/kkBtwAA/RwAAAAAAAABABkAAAGqAuQACwAAAQEBAQEBAQEBAQEBABkAggBGAEcAgv9/AIH/fv+5/7r/fgCBAuQAAP8TAO0AAP6O/o4AAADt/xMAAAFyAAAAAQAZAAABqgLkAAgAAAEBAQEBAQEBAQAZAIIARgBHAIL/dAAA/4cAAALkAAD/CQD3AAD+MP7sAAABFAAAAwAZAAABhgLkAA4AGgAmAAABAQABAQABAQEAAQEAAQEBAAEBAAEBAAEBAAEBAAEBAAEBAAEBAAEAGQDZAI8AAAAAAAD/7//uABQAFAAAAAAAAP9x/yIAj//qAAAAAAAAABYATwAWAAAAAAAA/+r/sf/qAAAAAAAAABYATwAWAAAAAAAA/+oC5AAAAAD/cf9s/93/7f/s/+z/7P/e/2L/cQAAAAACaQAA/+n/b//qAAAAAAAAABYAkQAXAAD+0AAA/+r/b//pAAAAAAAAABcAkQAWAAAAAAAAAQAZAAABhgLkABsAAAEAAQEAAQEBAQABAQABAQABAQABAQEBAAEBAAEAGQAAAI8ATwCPAAAAAP+HAAAAAP/q/7H/6gAAAAAAAAAWAE8AFgAAAAAAeQAAAAD/cf+x/3EAAAJVAI8AAAAAAAD/e/97AAAAeAAXAAAAAAAA/+n+QP/pAAAAAAAAABcAeAAA/3v/ewAAAAAAAACPAAAAAgAZAAABhgLkAAcAEwAAAQEAAQEAAQEBAAEBAAEBAAEBAAEAGQDeAI8AAAAAAAD/cf8iAI//6gAAAAAAAAAWAE8AFgAAAAAAAP/qAuQAAAAA/3H+Ov9xAAAAAAJpAAD/6f5A/+kAAAAAAAAAFwHAABcAAAABABkAAAFMAuQACwAAAQEBAQEBAQEBAQEBABkBMwAA/0YAAAChAAD/XwAAALoAAP7NAuQAAP+FAAD/QgAA/44AAP9CAAD/hQAAAAAAAQAZAAABTALkAAkAAAEBAQEBAQEBAQEAGQEzAAD/RgAAAKEAAP9fAAD/hwLkAAD/hQAA/y4AAP+PAAD+2gAAAAEAGQAAAYYC5AAdAAABAAEBAAEBAQEAAQEAAQEAAQEAAQEBAQEBAAEBAAEAGQAAAI8ATwCPAAAAAP+HAAAAAP/q/7H/6gAAAAAAAAAWAE8AFgAAAAD/uwAAAL4AAAAA/3H/sf9xAAACVQCPAAAAAAAA/4X/hAAAAGUAFwAAAAAAAP/p/kD/6QAAAAAAAAAXAJwAAABnAAD++v9xAAAAAAAAAI8AAQAZAAABhgLkAAsAAAEBAQEBAQEBAQEBAQAZAHkAAAB7AAAAeQAA/4cAAP+FAAD/hwLkAAD+xwAAATkAAP0cAAABOQAA/scAAAAAAAEAGQAAAJIC5AADAAABAQEBABkAeQAA/4cC5AAA/RwAAAAAAAEAGQAAAWEC5AAPAAABAQEAAQEAAQEBAQABAQABAOgAeQAAAAD/cf/W/3EAAAAAAG8AAAAAABYANAAWAAAC5AAA/av/cQAAAAAAAAB7AHwAAP+b/+kAAAAAAAAAFwAAAAEAGQAAAagC5AAKAAABAQEBAQEBAQEBAQAZAHkAAAB1AJL/agCl/3n/cQAA/4cC5AAA/uwBFAAA/p3+fwAAART+7AAAAAAAAAEAGQAAAT0C5AAFAAABAQEBAQEAGQB5AAAAqwAA/twC5AAA/ZcAAP+FAAAAAQAZAAACAgLkAAwAAAEBAQEBAQEBAQEBAQEAGQCMAGgAaACNAAD/kAAA/5T/z/+UAAD/kALkAAD+nQFjAAD9HAAAAaj+sQAAAU/+WAAAAAABABkAAAGVAuQACQAAAQEBAQEBAQEBAQAZAHsAjgAAAHMAAP+E/3MAAP+NAuQAAP51AYsAAP0cAAABi/51AAAAAgAZAAABhgLkAAsAFwAAAQABAQABAQABAQABAQABAQABAQABAQABABkAAACPAE8AjwAAAAAAAP9x/7H/cQAAAI//6gAAAAAAAAAWAE8AFgAAAAAAAP/qAlUAjwAAAAAAAP9x/jr/cQAAAAAAAACPAdoAAP/p/kD/6QAAAAAAAAAXAcAAFwAAAAIAGQAAAYYC5AAJABUAAAEBAAEBAAEBAQEBAAEBAAEBAAEBAAEAGQDeAI8AAAAAAAD/hv+GAAD/hwCP/+oAAAAAAAAAFgBPABYAAAAAAAD/6gLkAAAAAP9x/07/cQAAAAD+7AAAAmkAAP/p/0//6gAAAAAAAAAWALEAFwAAAAAAAgAZ/9kBqALkAAwAGAAAAQABAQABAQEBAQEAAQEAAQEAAQEAAQEAAQAZAAAAjwBPAI8AAAAAACL/wP/P/3H/cQAAAI//6gAAAAAAAAAWAE8AFgAAAAAAAP/qAlUAjwAAAAAAAP9x/fX/z//AACcAAAAAAI8B2gAA/+n+QP/pAAAAAAAAABcBwAAXAAAAAAAAAgAZAAABhgLkABAAHAAAAQEAAQEAAQEBAAEBAQEBAQEBAAEBAAEBAAEBAAEAGQDeAI8AAAAAAAD/7P/sABQAFAAAAAD/hwAA/4UAAP+HAI//6gAAAAAAAAAWAE8AFgAAAAAAAP/qAuQAAAAA/3H/Nv/Y/+r/6v/q/+n/2f8dAAABAQAA/v8AAAJpAAD/6f87/+oAAAAAAAAAFgDFABcAAAAAAAABABkAAAGGAuQAJwAAAQABAQABAQEBAAEBAAEBAAEBAAEBAAEBAAEBAQEAAQEAAQEAAQEAAQAZAAAAjwBPAI8AAAAA/4cAAAAA/+r/sf/qAAAAAAAAABYAZAB6AAAAAAAA/3H/sf9xAAAAAAB5AAAAAAAWAE8AFgAAAAAAAP/q/5z/hgAAAlUAjwAAAAAAAP+P/44AAABRABcAAAAAAAD/6f9v/+oAAAAAAAD/cf9z/3EAAAAAAAAAcQByAAD/r//pAAAAAAAAABcAkQAWAAAAAAAAAI8AAAABABkAAAFwAuQABwAAAQEBAQEBAQEAGQFXAAD/kQAA/4cAAP+RAuQAAP+FAAD9lwAAAmkAAAAAAAEAGQAAAYYC5AAPAAABAQEAAQEAAQEBAQABAQABABkAeQAAAAAAFgBPABYAAAAAAHkAAAAA/3H/sf9xAAAC5AAA/a7/6QAAAAAAAAAXAlIAAP2r/3EAAAAAAAAAjwAAAAEAGQAAAkQC5AAMAAABAQEBAQEBAQEBAQEBABkAcwArAEUAZQBEACwAc//I/4D/ov+i/4AC5AAA/joBxgAA/joBxgAA/RwAAAHG/joAAAAAAQAZAAABaQLkAAkAAAEBAQEBAQEBAQEAGQFQAAD/NwDJAAD+sAAAAMj/OALkAAD/bP4rAAD/hQAAAJQB1QAAAAQAGQAAAaoDjAAHAAoADgASAAABAQEBAQEBAQEBAQEBAQEBAQEBABkAggCNAIL/hf/n/5f/5wBN/94ARP9hAGUAAP+bAJYAZQAA/5sAAALkAAD9HAAAAI8AAP9xAbf/QAAAApUAAP+iAAAAXgAA/6IAAAAABAAZAAABhgOMAAsAFwAbAB8AAAEAAQEAAQEAAQEAAQEAAQEAAQEAAQEAAQEBAQEBAQEBABkAAACPAE8AjwAAAAAAAP9x/7H/cQAAAI//6gAAAAAAAAAWAE8AFgAAAAAAAP/q/1oAZgAA/5oAlgBmAAD/mgJVAI8AAAAAAAD/cf46/3EAAAAAAAAAjwHaAAD/6f5A/+kAAAAAAAAAFwHAABcAAAEjAAD/ogAAAF4AAP+iAAAAAwAZAAABhgOMAA8AEwAXAAABAQEAAQEAAQEBAQABAQABAQEBAQEBAQEAGQB5AAAAAAAWAE8AFgAAAAAAeQAAAAD/cf+x/3EAAAA4AGYAAP+aAJYAZgAA/5oC5AAA/a7/6QAAAAAAAAAXAlIAAP2r/3EAAAAAAAAAjwL9AAD/ogAAAF4AAP+iAAAAAAABABkAAACIAHsAAwAAAQEBAQAZAG8AAP+RAHsAAP+FAAAAAAABAA3/nQCIAHsABgAAAQEBAQEBAQAZAG8AAP/I/70AJP/oAHsAAP+Z/4kAAABjAAAAAAAAAgAZAAAAiAIVAAMABwAAAQEBAQEBAQEAGQBvAAD/kQAAAG8AAP+RAhUAAP+EAAD+4gAA/4UAAAABAAABHQCqAcYAAwAAAQEBAQBVAFX/q/+rAcb/rP+rAFUAAAABAAABHQCqAcYAAwAAAQEBAQBVAFX/q/+rAcb/rP+rAFUAAAABABkBOQDPAasAAwAAAQEBAQAZALYAAP9KAasAAP+OAAAAAAABABkBOQFhAasAAwAAAQEBAQAZAUgAAP64AasAAP+OAAAAAAACABkAAACSAuQAAwAHAAABAQEBAQEBAQAZAHkAAP+HAAAAeQAA/4cC5AAA/h0AAP96AAD/hQAAAAEAGQILAIgC5AADAAABAQEBABkAb//p/74C5AAA/ycAAAAAAAEAGQDVAVICDwALAAABAQEBAQEBAQEBAQEAgwBlAAAAagAA/5YAAP+bAAD/lgAAAGoCDwAA/5YAAP+aAAD/lgAAAGoAAABmAAAAAAABABkA3gFmAgYACwAAAQEBAQEBAQEBAQEBAFMAVACDADz/ewCF/8X/fP+s/8YAVP+sAgb/sgBO/8X/p/+n/8UATv+yADsAWQBZAAAAAQAZAAABIALkAAMAAAEBAQEAugBm/17/mwLkAAD9HAAAAAAAAQAZAAAA3ALkAA8AAAEBAQABAQABAQEBAAEBAAEAcQBr/9j/3gAAAAAAAAAiACj/lf/S/9YAAAAAAAAAKgLkAAD/l/+k/53/bP+d/6T/lwAAAGIAWQBjAKgAYwBZAAAAAQAZAAAA3ALkAA8AAAEBAQABAQABAQEBAAEBAAEAGQBqAC4AKwAAAAAAAP/V/9L/lgAnACMAAAAAAAD/3QLkAAD/nv+n/53/WP+d/6f/ngAAAGkAXABjAJQAYwBcAAAABQAZAAACHwLkAAsADwAbAB8AIwAAAQABAQABAQABAQABAQEBAQEAAQEAAQEAAQEAAQEBAQEBAQEBABkAAAAsAG0ALAAAAAAAAP/U/5P/1AAAAEMAAAA+AAAAwAAAACwAbQAsAAAAAAAA/9T/k//UAAAAQwAAAD8AAP+dAFD+9f+xArgALAAAAAAAAP/U/xP/0wAAAAAAAAAtANn/OwAAAMX+dQAtAAAAAAAA/9P/E//UAAAAAAAAACwA2f87AAAAxQHfAAD9HAAAAAAAAQAZAMoBqgIaAAgAAAEBAQEBAQEBAQAZAOr/pwCFAHv/hf97AFn/FgGlAAAAdQAA/1j/WAAAAHUAAAAAAQAAAAEAAFdQOg9fDzz1AAMD6AAAAADgAAAAAAAAAOAAAAAAAP+dAkQDjAAAAAgAAgABAAAAAAABAAADZv9+AAACXAAAAAACRAABAAAAAAAAAAAAAAAAAAAAOQH0ADwBngAZAQIAGQGeABkBngAZAbEAGQGeABkBngAZAZAAGQGeABkBngAZAcMAGQHDABkBwwAZAcMAGQGeABkBngAZAZ4AGQFkABkBZAAZAZ4AGQGeABkAqgAZAXoAGQHBABkBVQAZAhsAGQGtABkBngAZAZ4AGQGeABkBngAZAZ4AGQGIABkBngAZAlwAGQGBABkBwwAZAZ4AGQGeABkAoQAZAKEADQChABkAqgAAAKoAAADoABkBegAZAKoAGQChABkBawAZAX4AGQE4ABkA9AAZAPQAGQI4ABkBwwAZAK0AAAAAAAAAAAAkAAAArAAAAOAAAAFsAAACQAAAApgAAAMoAAAD7AAABCAAAAUsAAAF8AAABjgAAAZsAAAGuAAABvQAAAfMAAAIaAAACNwAAAkoAAAJaAAACgwAAApYAAAKfAAACtwAAAskAAALUAAAC6AAAAvgAAAMaAAADOgAAA14AAAOHAAADvQAAA8sAAAPjAAAD9wAABAcAAAQkAAAEUQAABHQAAAR9AAAEigAABJgAAAShAAAEqgAABLMAAAS8AAAEygAABNMAAATmAAAE+QAABQIAAAUaAAAFMgAABWUAAAV0AAAFdAAAQAAADkAMgAFAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAYATgADAAEECQABAA4AAAADAAEECQACAA4ADgADAAEECQADABIAHAADAAEECQAEAA4ALgADAAEECQAFABYAPAADAAEECQAGAA4AUgBMAG8AZwBiAHUAYwBoAFIAZQBnAHUAbABhAHIATABvAGcAYgB1AGMAaAAgADEATABvAGcAYgB1AGMAaABWAGUAcgBzAGkAbwBuACAAMQAuADAATABvAGcAYgB1AGMAaAAAAAMAAAAAAAD/tQAyAAAAAAAAAAAAAAAAAAAAAAAAAAA=) format('truetype')}
+:root{--red:#2b70ea;--bg:#081530;--glass:linear-gradient(155deg,rgba(255,255,255,.15),rgba(255,255,255,.055) 55%,rgba(255,255,255,.08));--edge:inset 0 1px 0 rgba(255,255,255,.26),inset 0 0 0 1px rgba(255,255,255,.1);--card:rgba(255,255,255,.09);--field:rgba(255,255,255,.1);--ink:#f4f8ff;--mute:#b4c6e2;--line:rgba(255,255,255,.13);--mark:#74c7ff;--on-red:#e0edff;--dark:#0a1a38;--r:22px;--sys:-apple-system,system-ui,"Segoe UI",sans-serif;--disp:Logbuch,var(--sys)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;color-scheme:dark;background:radial-gradient(90% 46% at 100% 4%,#0f6fd6 0,rgba(15,111,214,0) 70%),radial-gradient(80% 42% at -10% 42%,#0a86b4 0,rgba(10,134,180,0) 70%),radial-gradient(95% 45% at 95% 88%,#0d58b0 0,rgba(13,88,176,0) 72%),var(--bg);color:var(--ink);font:400 16px/1.45 -apple-system,system-ui,"Segoe UI",sans-serif;display:flex;flex-direction:column;overflow:hidden}
 main{flex:1;position:relative;overflow-y:auto;overflow-x:clip;overscroll-behavior:contain}
-h1,h2,h3,.big,.num{font-family:var(--round);font-weight:700;line-height:1.1;margin:0;letter-spacing:-.01em}
-h1{font-size:34px}h2{font-size:21px}h3{font-size:17px}
+h1,h2,h3,.big,.num{font-weight:700;line-height:1.15;margin:0}
+h1,.big,.num,.read b,#rest span,h2,.wnav button{font-family:var(--disp);font-weight:700;letter-spacing:.005em}
+.big small,.num small{font-family:var(--sys);font-weight:600}
+.week b,.cnt,.step input,.fix,.rec em,.pr0 span,.rec i{font-variant-numeric:tabular-nums}
+h1{font-size:44px;line-height:1}h2{font-size:28px;line-height:1}h3{font-size:17px}
 p{margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0;min-height:44px}
@@ -31,7 +35,7 @@ option{background:#12264a;color:#f4f8ff}
 .pill{background:var(--field);border-radius:99px;padding:0 16px;font-weight:600;font-size:15px;flex:none;white-space:nowrap}
 .week{display:grid;grid-template-columns:28px repeat(7,minmax(0,1fr)) 28px;align-items:center}
 .week button{display:grid;justify-items:center;align-content:center;gap:2px;height:62px;border-radius:14px;font-size:13px;color:var(--mute)}
-.week b{font:600 18px/1.1 var(--round);color:var(--ink)}
+.week b{font:600 17px/1.15 var(--sys);color:var(--ink)}
 .week i{width:6px;height:6px;border-radius:9px;background:transparent}
 .week .log i{background:var(--mark)}
 .week [aria-pressed=true]{background:var(--ink);color:#41587c}.week [aria-pressed=true] b{color:var(--dark)}.week [aria-pressed=true].log i{background:var(--red)}
@@ -44,26 +48,26 @@ option{background:#12264a;color:#f4f8ff}
 .hero{background:linear-gradient(150deg,rgba(96,165,255,.62),rgba(20,104,220,.5) 60%,rgba(24,120,190,.5));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 0 1px rgba(255,255,255,.18);border-radius:24px;padding:16px;color:#fff}
 .hero p{color:var(--on-red);font-size:15px}
 #bar{display:block;width:100%;height:112px;margin:2px 0 12px}
-.big{font-size:52px;line-height:1;white-space:nowrap}.big small{font-size:22px}
+.big{font-size:64px;line-height:1;white-space:nowrap}.big small{font-size:21px}
 .fig{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
-.fig>div:last-child{text-align:right}.fig .num{font-size:22px}
+.fig>div:last-child{text-align:right}.fig .num{font-size:28px}
 @keyframes load{from{transform:translateX(var(--dx));opacity:0}}
 .new{animation:load .35s ease-out}
 .ex{padding:0;overflow:hidden}
 .exh{display:grid;grid-template-columns:minmax(0,1fr) auto 18px;gap:12px;align-items:center;width:100%;text-align:left;padding:14px 16px;min-height:68px}
 .exh h3{margin-bottom:3px}
 .exh[aria-expanded=true] .chev{transform:rotate(180deg)}
-.cnt{font:600 15px/1 var(--round);background:var(--field);border-radius:99px;padding:8px 11px;color:var(--mute)}
+.cnt{font:600 15px/1 var(--sys);background:var(--field);border-radius:99px;padding:8px 11px;color:var(--mute)}
 .done .cnt{background:var(--red);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
 .exb{padding:0 12px 14px}
 .cols,.set{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 54px;gap:6px}
 .cols{font-size:13px;color:var(--mute);text-align:center;margin-bottom:5px}
 .set{margin-bottom:6px}
 .step{display:flex;background:var(--field);border-radius:14px}
-.step button{flex:0 0 36px;font-size:22px;color:var(--mute);min-height:52px}
-.step input{background:none;padding:0;text-align:center;font:600 20px/1 var(--round);min-height:52px;flex:1;border-radius:0}
-.fix{display:grid;place-items:center;font:600 18px/1 var(--round);min-height:52px;background:var(--field);border-radius:14px}
-.ok{background:var(--field);border-radius:14px;display:grid;place-items:center;font:700 18px/1 var(--round);box-shadow:inset 0 0 0 2px rgba(255,255,255,.28)}
+.step button{flex:0 0 36px;font-size:21px;color:var(--mute);min-height:52px}
+.step input{background:none;padding:0;text-align:center;font:600 21px/1 var(--sys);min-height:52px;flex:1;border-radius:0}
+.fix{display:grid;place-items:center;font:600 17px/1 var(--sys);min-height:52px;background:var(--field);border-radius:14px}
+.ok{background:var(--field);border-radius:14px;display:grid;place-items:center;font:700 17px/1 var(--sys);box-shadow:inset 0 0 0 2px rgba(255,255,255,.28)}
 .ok svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;display:none}
 .on .step,.on .fix{background:rgba(74,146,255,.36)}.on .step button{color:#d5e6ff}
 .on .ok{background:var(--red);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}.on .ok svg{display:block}.on .ok span{display:none}
@@ -80,17 +84,17 @@ option{background:#12264a;color:#f4f8ff}
 .seg button{flex:1;border-radius:11px;font-weight:600;font-size:15px;color:var(--mute);min-height:42px}
 .seg [aria-pressed=true]{background:var(--ink);color:var(--dark)}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.tiles .hero{grid-column:1/-1}.tiles .num{font-size:28px;margin-bottom:4px}
+.tiles .hero{grid-column:1/-1}.tiles .num{font-size:36px;line-height:1;margin-bottom:6px}
 .read{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
-.read b{font:700 30px/1 var(--round)}
+.read b{font-size:36px;line-height:1}.read small{font-size:17px;font-weight:600;margin:0 4px 0 -2px}
 svg.ch{display:block;width:100%;height:200px;touch-action:pan-y;font:13px -apple-system,system-ui,sans-serif}
 svg.ch text{fill:var(--mute)}
-.grp{font:600 15px/1 var(--round);color:var(--mute);padding:20px 0 6px}
+.grp{font:600 15px/1 var(--sys);color:var(--mute);padding:20px 0 6px}
 .rec{display:grid;grid-template-columns:minmax(0,1fr) 64px 58px;gap:10px;align-items:center;width:100%;text-align:left;padding:9px 0;border-top:1px solid var(--line)}
 .rec svg{width:64px;height:28px}
 .rec b{display:block;font-weight:600;line-height:1.25}
 .rec i{font-style:normal;font-size:15px;color:var(--mute)}
-.rec em{font:600 17px/1 var(--round);text-align:right;white-space:nowrap}
+.rec em{font:600 17px/1 var(--sys);text-align:right;white-space:nowrap}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .row>input{flex:1 1 120px}
 .btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.3);background:var(--red);color:#fff;border-radius:14px;padding:0 18px;font-weight:600;min-height:46px}
@@ -101,26 +105,26 @@ svg.ch text{fill:var(--mute)}
 .pr0 span{font-weight:400;font-size:15px;color:var(--mute);text-align:right}
 .pr0[aria-expanded=true] .chev{transform:rotate(180deg)}
 .pe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:2px 0 14px}
-.pe label{font-size:14px;color:var(--mute)}.pe label>*{color:var(--ink);margin-top:4px}
+.pe label{font-size:13px;color:var(--mute)}.pe label>*{color:var(--ink);margin-top:4px}
 .pe .f{grid-column:1/-1}.pe .m{grid-column:span 2}.pe .row{grid-column:1/-1;gap:16px}
 #rest{background:var(--ink);color:var(--dark);display:flex;justify-content:space-between;align-items:center;padding:0 10px 0 20px;margin:0 12px 8px;border-radius:16px;font-weight:600;flex:none}
-#rest span{font:700 22px/1 var(--round);margin-left:8px}#rest button{padding:0 10px;color:#41587c}
+#rest span{font-size:28px;line-height:1;margin-left:10px;vertical-align:-3px}#rest button{padding:0 10px;color:#41587c}
 nav{display:flex;background:rgba(6,18,44,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.18);flex:none}
 nav button{flex:1;min-height:60px;display:grid;justify-items:center;align-content:center;gap:3px;font-weight:600;font-size:13px;color:var(--mute)}
 nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav [aria-current=page]{color:#fff}nav [aria-current=page] svg{stroke:var(--mark)}
-#stat{font-size:14px;padding:8px 16px;background:rgba(6,18,44,.7);text-align:center}
+#stat{font-size:13px;padding:8px 16px;background:rgba(6,18,44,.7);text-align:center}
 .empty{padding:32px 0;display:grid;gap:12px;justify-items:start}
 @media(prefers-reduced-motion:reduce){.new{animation:none}}
 /* Jahresrueckblick */
 .yr{display:grid;gap:12px;overflow:hidden;position:relative}
-.yr h2{font-size:26px}
+.yr h2{font-size:36px;line-height:1}
 .yr .btn{background:var(--ink);color:var(--dark);justify-self:start}
 .yr .chips{margin:0;padding:2px 0}
 .yr .chips button{background:rgba(255,255,255,.14);color:#fff}.yr .chips [aria-pressed=true]{background:var(--ink);color:var(--dark)}
 #yr{background:var(--pbg);color:var(--pfg);box-shadow:none;min-height:172px;align-content:space-between}
 #yr p{color:inherit}#yr h2,#yr p,#yr .btn,#yr .chips{position:relative}
-#yr svg{position:absolute;right:12px;bottom:12px;height:min(92px,19vw);width:auto}
+#yr svg{position:absolute;right:12px;bottom:12px;height:min(96px,19vw);width:auto}
 #yr .btn{background:var(--pfg);color:var(--pbg);box-shadow:none}
 #yr .chips button{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px var(--pfg)}#yr .chips [aria-pressed=true]{background:var(--pfg);color:var(--pbg)}
 #wrap{position:fixed;inset:0;z-index:20;overflow:hidden;background:var(--pbg);color:var(--pfg)}
@@ -134,6 +138,7 @@ nav [aria-current=page]{color:#fff}nav [aria-current=page] svg{stroke:var(--mark
 .wtop button,.wnav button{pointer-events:auto;background:var(--pfg);color:var(--pbg);border-radius:99px;font-weight:700;font-size:16px;min-height:48px;padding:0 22px}
 .wtop button{width:44px;min-height:44px;padding:0;display:grid;place-items:center}.wtop svg{width:20px;height:20px;stroke:currentColor;stroke-width:3.500;stroke-linecap:round;fill:none}
 .wnav{position:absolute;left:0;right:0;bottom:0;padding:0 14px calc(14px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;gap:10px;pointer-events:none}
+.wnav button{font-size:21px}
 .wnav button.q{background:var(--pbg);color:var(--pfg);box-shadow:inset 0 0 0 2.500px var(--pfg)}
 #wpick{position:absolute;left:14px;right:14px;bottom:calc(74px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;background:var(--pfg);border-radius:22px;padding:10px;max-width:520px}
 #wpick button{color:var(--pbg);font-size:13px;font-weight:700;display:grid;gap:5px;justify-items:stretch;text-align:center;border-radius:12px;padding:4px}
@@ -393,7 +398,7 @@ function chart(id,rid,pts,o){
   g+=`<text x="${L}" y="${H-6}">${esc(pts[0].l)}</text>`+(n>1?`<text x="${R}" y="${H-6}" text-anchor="end">${esc(pts.at(-1).l)}</text>`:'');
   g+=`<line class="cx" y1="${T}" y2="${B}" stroke="#f4f8ff" visibility="hidden"/>`;
   s.innerHTML=g;s.setAttribute('aria-label',o.name+': '+pts.slice(-12).map(p=>p.l+' '+nf(p.v,1)+' '+o.unit).join(', '));
-  CH[id]={xs,pts,i:n-1,show(i,line){this.i=i;const p=pts[i],q=$(rid);q.innerHTML='<b></b><span class="mute"></span>';q.firstChild.textContent=nf(p.v,o.dec??1)+' '+o.unit;q.lastChild.textContent=p.d||p.l;const c=s.querySelector('.cx');c.setAttribute('x1',xs[i]);c.setAttribute('x2',xs[i]);c.setAttribute('visibility',line?'visible':'hidden')}};
+  CH[id]={xs,pts,i:n-1,show(i,line){this.i=i;const p=pts[i],q=$(rid);q.innerHTML='<b></b><small></small><span class="mute"></span>';q.firstChild.textContent=nf(p.v,o.dec??1);q.children[1].textContent=o.unit;q.lastChild.textContent=p.d||p.l;const c=s.querySelector('.cx');c.setAttribute('x1',xs[i]);c.setAttribute('x2',xs[i]);c.setAttribute('visibility',line?'visible':'hidden')}};
   CH[id].show(o.at??n-1,false);
 }
 for(const id of['c-vol','c-ex','c-kg']){const s=$(id),mv=e=>{const c=CH[id];if(!c)return;const x=e.clientX-s.getBoundingClientRect().left;let k=0;c.xs.forEach((q,i)=>{if(Math.abs(q-x)<Math.abs(c.xs[k]-x))k=i});c.show(k,true)};
@@ -472,7 +477,7 @@ function facts(y){
   f.first=(L[0]||A[0])?.date;f.stand=A.length>L.length;f.open=+y===new Date().getFullYear();return f;
 }
 /* Plakate: alles als SVG, Farben direkt eingetragen, damit dieselbe Zeichnung auch das Bild zum Teilen ergibt */
-const HF='Futura-CondensedExtraBold,Avenir Next Condensed,Impact,Arial Narrow,sans-serif',BF='-apple-system,system-ui,Segoe UI,sans-serif';
+const HF='Logbuch',BF='-apple-system,system-ui,Segoe UI,sans-serif';
 const Z=(bg,fg,a,b,c)=>({bg,fg,a,b,c});
 /* Je Welt vier Farbsaetze, die von Seite zu Seite wechseln: Grund, Schrift, drei Flaechen */
 const LOOKS={
@@ -484,25 +489,79 @@ oliv:{name:'Oliv',st:'scan',p:[Z('#10140e','#e9ead9','#ff6a13','#97a07a','#39422
 let look=LOOKS[store.get('tl-look')]?store.get('tl-look'):'stahl';
 const lum=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
 const ink=(c,s)=>{const l=lum(c),k=x=>{const m=lum(x);return(Math.max(l,m)+.05)/(Math.min(l,m)+.05)};return[s.fg,s.bg,'#0b0b18','#ffffff'].find(x=>k(x)>=4.5)||'#0b0b18'};
-/* Eigene Ziffern, aus Scheiben und Bloecken geschnitten */
-const hole=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0z`,disc=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 1 ${2*r} 0a${r} ${r} 0 1 1 ${-2*r} 0z`;
-const slot=(x,y,h,w=8)=>`M${x-w} ${y-h}V${y+h}H${x+w}V${y-h}Z`,SX=.76;
-const GL={0:[100,'M0 40Q0 0 40 0H60Q100 0 100 40V110Q100 150 60 150H40Q0 150 0 110ZM40 36V114H60V36Z'],1:[68,'M0 44L38 0H68V150H20V52H0Z'],2:[100,'M0 50V40Q0 0 40 0H60Q100 0 100 40V56Q100 78 82 92L52 114H100V150H0V112L56 66Q60 62 60 56V36H40V50Z'],3:[100,'M0 0H62Q98 0 98 36V52Q98 68 84 75Q100 82 100 98V114Q100 150 64 150H0V114H60V92H22V59H58V36H0Z'],4:[104,'M44 0H90V84H104V120H90V150H50V120H0V84ZM50 40L34 84H50Z'],5:[100,'M4 0H96V36H42V52H62Q100 52 100 90V112Q100 150 62 150H0V114H60V86H4Z'],6:[100,'M0 40Q0 0 40 0H94V36H40V52H62Q100 52 100 90V112Q100 150 62 150H38Q0 150 0 110ZM40 86V116H60V86Z'],7:[98,'M0 0H98V40L62 150H18L54 36H0Z'],8:[100,'M2 36Q2 0 38 0H62Q98 0 98 36V50Q98 66 86 74Q100 82 100 100V114Q100 150 64 150H36Q0 150 0 114V100Q0 82 14 74Q2 66 2 50ZM41 34V58H59V34ZM41 92V116H59V92Z'],9:[100,'M100 110Q100 150 60 150H6V114H60V98H38Q0 98 0 60V38Q0 0 38 0H62Q100 0 100 40ZM60 64V34H40V64Z'],'.':[36,'M0 114H36V150H0Z'],',':[36,'M0 114H36V142L18 172H-2L8 150H0Z'],'+':[92,'M30 30H62V60H92V92H62V122H30V92H0V60H30Z'],'%':[128,'M0 0H52V62H0ZM18 18V44H34V18ZM76 88H128V150H76ZM94 106V132H110V106ZM86 0H116L42 150H12Z']};
-const gw=t=>[...t].reduce((a,c)=>a+GL[c][0]*SX+8,-8),nz=(t,w,h)=>Math.min(w/gw(t),h/150);
+/* Schrift: eigenes Alphabet, 150 hoch, aus Vielecken mit runden Ecken [x,y,Radius]. w Breite, s Stamm, b Balken, o Eckradius */
+const poly=p=>{const n=p.length,to=(a,b,r)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;r=Math.min(r,l/2);return[a[0]+(b[0]-a[0])*r/l,a[1]+(b[1]-a[1])*r/l]},f=v=>+v.toFixed(1);let d='';
+  p.forEach((v,i)=>{const a=p[(i+n-1)%n],z=p[(i+1)%n],r=v[2]||0,c=i?'L':'M';if(!r){d+=`${c}${f(v[0])} ${f(v[1])}`;return}const q=to(v,a,r),e=to(v,z,r);d+=`${c}${f(q[0])} ${f(q[1])}Q${f(v[0])} ${f(v[1])} ${f(e[0])} ${f(e[1])}`});return d+'Z'};
+function cutType(w,s,b,o){
+  const H=150,i=Math.max(0,o-s),m=b*.92,m0=75-m/2,m1=75+m/2,box=(x,y,X,Y)=>[[x,y],[X,y],[X,Y],[x,Y]],hole=(x,y,X,Y,r=i)=>[[x,y,r],[x,Y,r],[X,Y,r],[X,y,r]],G={},g=(c,W,...p)=>G[c]=[W,p.map(poly).join('')];
+  const O=[[[0,0,o],[w,0,o],[w,H,o],[0,H,o]],hole(s,b,w-s,H-b)],e=w*.84,nt=[[w-1,66,7],[w-8,74],[w,82,7]];
+  {const W=w*1.1,a=(W-s*1.16)/2,c0=100,c1=c0+b*.84,x=y=>s*1.02+a*(H-y)/H,top=H-(W/2-s*1.02)*H/a;g('A',W,[[0,H],[a,0],[W-a,0],[W,H],[W-s*1.02,H],[W-x(c1),c1],[x(c1),c1],[s*1.02,H]],[[W/2,top],[x(c0),c0],[W-x(c0),c0]]);
+   g('V',W,[[0,0],[s*1.02,0],[W/2,H-top],[W-s*1.02,0],[W,0],[W-a,H],[a,H]]);
+   const t=s*1.08,q=(W-s*1.18)/2;g('X',W,[[0,0],[t,0],[W/2,48],[W-t,0],[W,0],[W-q,75],[W,H],[W-t,H],[W/2,102],[t,H],[0,H],[q,75]]);g('Y',W,[[0,0],[t,0],[W/2,50],[W-t,0],[W,0],[W/2+s/2,94],[W/2+s/2,H],[W/2-s/2,H],[W/2-s/2,94]])}
+  g('B',w,[[0,0],[w-1,0,o],...nt,[w,H,o],[0,H]],hole(s,b,w-s,m0),hole(s,m1,w-s,H-b));
+  g('C',w,[[0,0,o],[w,0,o],[w,54],[w-s,54],[w-s,b,i],[s,b,i],[s,H-b,i],[w-s,H-b,i],[w-s,96],[w,96],[w,H,o],[0,H,o]]);
+  g('D',w,[[0,0],[w,0,o],[w,H,o],[0,H]],hole(s,b,w-s,H-b));
+  g('E',e,[[0,0],[e,0],[e,b],[s,b],[s,m0],[e-5,m0],[e-5,m1],[s,m1],[s,H-b],[e,H-b],[e,H],[0,H]]);
+  g('F',e,[[0,0],[e,0],[e,b],[s,b],[s,m0+4],[e-5,m0+4],[e-5,m1+4],[s,m1+4],[s,H],[0,H]]);
+  g('G',w,[[0,0,o],[w,0,o],[w,50],[w-s,50],[w-s,b,i],[s,b,i],[s,H-b,i],[w-s,H-b,i],[w-s,68+m*.9],[w*.48,68+m*.9],[w*.48,68],[w,68],[w,H,o],[0,H,o]]);
+  g('H',w,[[0,0],[s,0],[s,m0],[w-s,m0],[w-s,0],[w,0],[w,H],[w-s,H],[w-s,m1],[s,m1],[s,H],[0,H]]);
+  g('I',s,box(0,0,s,H));
+  {const W=w*.9;g('J',W,[[W-s,0],[W,0],[W,H,o],[0,H,o],[0,100],[s*.92,100],[s*.92,H-b,i],[W-s,H-b,i]])}
+  {const u=w-s*1.05,k=w+4-(u-s)/56*72;g('K',w+7,[[0,0],[s,0],[s,56],[u,0],[w+4,0],[k,72],[w+7,H],[w-s+4,H],[s,94],[s,H],[0,H]])}
+  g('L',w*.8,[[0,0],[s,0],[s,H-b],[w*.8,H-b],[w*.8,H],[0,H]]);
+  {const W=w*1.34,v=s*.93,t=s*1.16;g('M',W,[[0,0],[t,0],[W/2,72],[W-t,0],[W,0],[W,H],[W-v,H],[W-v,64],[W/2+s*.2,132],[W/2-s*.2,132],[v,64],[v,H],[0,H]])}
+  {const W=w*1.04,v=s*.95;g('N',W,[[0,0],[s*1.02,0],[W-v,80],[W-v,0],[W,0],[W,H],[W-s*1.02,H],[v,70],[v,H],[0,H]])}
+  g('O',w,...O);
+  g('P',w,[[0,0],[w,0,o],[w,94,o],[s,94],[s,H],[0,H]],hole(s,b,w-s,94-b*.96));
+  g('Q',w,[[0,0,o],[w,0,o],[w,H-b*.6],[w+7,H-b*.2],[w-6,H+8],[w-16,H],[0,H,o]],hole(s,b,w-s,H-b));
+  g('R',w,[[0,0],[w,0,o],[w,78,8],[w-8,87],[w,96,8],[w,H],[w-s,H],[w-s,98],[s,98],[s,H],[0,H]],hole(s,b,w-s,98-b*.96));
+  g('S',w,[[0,0,o],[w,0,o],[w,46],[w-s,46],[w-s,b,i],[s,b,i],[s,m0,i],[w,m0,o],[w,H,o],[0,H,o],[0,104],[s,104],[s,H-b,i],[w-s,H-b,i],[w-s,m1,i],[0,m1,o]]);
+  {const W=w*.94;g('T',W,[[0,0],[W,0],[W,b],[(W+s)/2,b],[(W+s)/2,H],[(W-s)/2,H],[(W-s)/2,b],[0,b]])}
+  g('U',w,[[0,0],[s,0],[s,H-b,i],[w-s,H-b,i],[w-s,0],[w,0],[w,H,o],[0,H,o]]);
+  {const W=w*1.52,f=W*.1,t=s*.95;g('W',W,[[0,0],[t,0],[W*.285,92],[W/2-s*.42,0],[W/2+s*.42,0],[W*.715,92],[W-t,0],[W,0],[W-f,H],[W-f-s*1.06,H],[W/2,58],[f+s*1.06,H],[f,H]])}
+  {const W=w*.92,t=s*1.12;g('Z',W,[[0,0],[W,0],[W,b+5],[t,H-b],[W,H-b],[W,H],[0,H],[0,H-b-5],[W-t,b],[0,b]])}
+  for(const[c,q]of[['Ä','A'],['Ö','O'],['Ü','U']]){const[W,d]=G[q],z=s*.84,u=Math.min(W*.44,z+9)/2+z*.02;G[c]=[W,d+poly(box(W/2-u-z/2,-34,W/2-u+z/2,-34+b*.76))+poly(box(W/2+u-z/2,-34,W/2+u+z/2,-34+b*.76))]}
+  /* Ziffern */
+  g('0',w,...O);{const W=s+w*.24;g('1',W,[[0,22],[W-s,0],[W,0],[W,H],[W-s,H],[W-s,b+8],[0,b+8]])}
+  g('2',w,[[0,0,o],[w,0,o],[w,72,14],[w-(H-b-70)*(w-s)/(H-b-68),H-b],[w,H-b],[w,H],[0,H],[0,H-b-4],[w-s,64,4],[w-s,b,i],[s,b,i],[s,50],[0,50]]);
+  g('3',w,[[0,0,o],[w-1,0,o],...nt,[w,H,o],[0,H,o],[0,104],[s,104],[s,H-b,i],[w-s,H-b,i],[w-s,m1],[w*.34,m1],[w*.34,m0],[w-s,m0],[w-s,b,i],[s,b,i],[s,46],[0,46]]);
+  {const W=w*1.05,x=W-9,l=w*.42,y=84,Y=y+b*.95,q=x-s,yt=Math.max(b*.7,y-(q-s*.95)*y/l);g('4',W,[[l,0],[x,0],[x,y],[W,y],[W,Y],[x,Y],[x,H],[q,H],[q,Y],[0,Y],[0,y]],[[q,yt],[l*(y-yt)/y+s*.95,yt],[s*.95,y],[q,y]])}
+  g('5',w,[[0,0],[w-4,0],[w-4,b],[s,b],[s,52],[w,52,o],[w,H,o],[0,H,o],[0,106],[s,106],[s,H-b,i],[w-s,H-b,i],[w-s,52+m,i],[0,52+m]]);
+  const six=[[[0,0,o],[w,0,o],[w,46],[w-s,46],[w-s,b,i],[s,b,i],[s,56],[w,56,o],[w,H,o],[0,H,o]],hole(s,56+m,w-s,H-b)];g('6',w,...six);g('9',w,...six.map(p=>p.map(([x,y,r])=>[w-x,H-y,r])));
+  g('7',w*.96,[[0,0],[w*.96,0],[w*.96,b+6],[w*.66,H],[w*.66-s*1.14,H],[w*.96-s*1.14,b],[0,b]]);
+  g('8',w,[[1,0,o],[w-1,0,o],...nt,[w,H,o],[0,H,o],[0,82,7],[8,74],[1,66,7]],hole(s,b,w-s,m0),hole(s,m1,w-s,H-b));
+  /* Zeichen */
+  const p=s*.92;g('.',p,box(0,H-b,p,H));g(',',p,[[0,H-b],[p,H-b],[p,H-4],[p*.5,H+20],[-p*.1,H+20],[p*.22,H],[0,H]]);g(':',p,box(0,42,p,42+b),box(0,H-b,p,H));g('•',s,[[s/2,75-s*.7],[s*1.2,75],[s/2,75+s*.7],[-s*.2,75]]);G['·']=G['•'];
+  g('-',w*.5,box(0,75-m/2,w*.5,75+m/2));g('–',w*.9,box(0,75-m/2,w*.9,75+m/2));g('!',s,box(0,0,s,98),box(0,H-b,s,H));g("'",p,[[0,0],[p,0],[p*.8,44],[p*.2,44]]);
+  {const W=w*.86,c=W/2,z=s*.42;g('+',W,[[c-z,75-c],[c+z,75-c],[c+z,75-z],[W,75-z],[W,75+z],[c+z,75+z],[c+z,75+c],[c-z,75+c],[c-z,75+z],[0,75+z],[0,75-z],[c-z,75-z]]);const u=W*.47,v=z*1.15;g('×',W*1.06,[[v,75-u-v+v],[c-3,75-v*1.2],[W*1.06-v-.1,75-u],[W*1.06,75-u+v],[c+v-3,75],[W*1.06,75+u-v],[W*1.06-v,75+u],[c-3,75+v*1.2],[v,75+u],[0,75+u-v],[c-v-3,75],[0,75-u+v]])}
+  g('/',w*.72,[[w*.72-s*.84,0],[w*.72,0],[s*.84,H],[0,H]]);
+  {const W=s+15;g('(',W,[[18,0],[W,0],[s,40,20],[s,110,20],[W,H],[18,H],[0,112,20],[0,38,20]]);g(')',W,[[0,0],[W-18,0],[W,38,20],[W,112,20],[W-18,H],[0,H],[15,110,20],[15,40,20]])}
+  {const q=w*.54,z=s*.56,B=66,W=w*1.42;g('%',W,[[0,0,9],[q,0,9],[q,B,9],[0,B,9]],hole(z,b*.52,q-z,B-b*.52,0),[[W-q,H-B,9],[W,H-B,9],[W,H,9],[W-q,H,9]],hole(W-q+z,H-B+b*.52,W-z,H-b*.52,0),[[W*.68,0],[W*.68+s*.66,0],[W*.32,H],[W*.32-s*.66,H]])}
+  {const W=w*1.1,z=s*.42;g('→',W,[[0,75-z],[W-34,75-z],[W-52,75-34],[W-52+s*1.1,75-34],[W,75],[W-52+s*1.1,75+34],[W-52,75+34],[W-34,75+z],[0,75+z]])}
+  G[' ']=[w*.34,''];return G}
+const GB=cutType(76,30,35,30),GT=cutType(74,24.5,25,29);
+const caps=t=>String(t).toUpperCase().replace(/&/g,'+').replace(/[„“”"’]/g,"'").replace(/[\u00a0\u202f]/g,' ').replace(/[À-ÿ]/g,c=>GT[c]?c:c.normalize('NFD')[0]);
+/* Schrift Ende */
+const gw=t=>[...t].reduce((a,c)=>a+GB[c][0]+8,-8),nz=(t,w,h)=>Math.min(w/gw(t),h/150);
 /* Zahl zeichnen; Stil haengt an der Welt: Block mit Tiefe, versetzter Druck, Konturen oder flach */
 function zahl(t,x,y,w,h,s,o={}){
   const k=nz(t,w,h),st=o.st||LOOKS[look].st,col=o.fill||[s.fg],bg=o.bg||s.bg,W=gw(t);let X=o.mid?(w-W*k)/2/k:0,g='';const X0=X;
-  [...t].forEach((c,i)=>{const d=GL[c][1],f=o.line?'none':col[i%col.length],ad=o.line?` stroke="${col[0]}" stroke-width="2.200" vector-effect="non-scaling-stroke"`:'';let q='';
-    if(st==='slab')q+=`<path d="${d}" transform="translate(11 9) scale(${SX} 1)" fill="${s.c}"/>`;
-    if(st==='echo')for(let z=4;z>0;z--)q+=`<path d="${d}" transform="translate(${z*5} ${z*-5}) scale(${SX} 1)" fill="${bg}" stroke="${s.b}" stroke-width="1.400"/>`;
-    g+=`<g transform="translate(${X} 0)"><g class="${o.cls??'an drop'}" style="animation-delay:${(o.d||0)+i*.08}s">${q}<path d="${d}" transform="scale(${SX} 1)" fill="${f}"${ad}/></g></g>`;X+=GL[c][0]*SX+8});
-  if(st==='cut')g+=`<path d="M${X0-14} 101L${X0+W+14} 81V87L${X0-14} 107Z" fill="${bg}"/>`;
+  [...t].forEach((c,i)=>{const d=GB[c][1],f=o.line?'none':col[i%col.length],ad=o.line?` stroke="${col[0]}" stroke-width="2.200" vector-effect="non-scaling-stroke"`:'';let q='';
+    if(st==='slab')q+=`<path d="${d}" transform="translate(11 9)" fill="${s.c}"/>`;
+    if(st==='echo')for(let z=4;z>0;z--)q+=`<path d="${d}" transform="translate(${z*5} ${z*-5})" fill="${bg}" stroke="${s.b}" stroke-width="1.400"/>`;
+    g+=`<g transform="translate(${X} 0)"><g class="${o.cls??'an drop'}" style="animation-delay:${(o.d||0)+i*.08}s">${q}<path d="${d}" fill="${f}"${ad}/></g></g>`;X+=GB[c][0]+8});
+  if(st==='cut')g+=`<path d="M${X0-2} 100L${X0+W+2} 82V88L${X0-2} 106Z" fill="${bg}"/>`;
   if(st==='scan')g+=scan(X0-4,84,W+8,68,bg,7);
   return `<g transform="translate(${x} ${y}) scale(${k})">${g}</g>`}
 /* Streifenschnitt: Balken im Grundton, nach unten dicker */
 const scan=(x,y,w,h,c,n=9,m=.6)=>Array.from({length:n},(_,i)=>`<rect x="${x}" y="${(y+h*i/n).toFixed(1)}" width="${w}" height="${(h/n*m*(i+1)/n).toFixed(2)}" fill="${c}"/>`).join('');
-const MC=document.createElement('canvas').getContext('2d'),wid=(t,z,f,w)=>{MC.font=`${w} ${z}px ${f}`;return MC.measureText(t).width};
-const tx=(t,x,y,z,c,o={})=>{const f=o.f||HF,w=o.wt||800,q=wid(t,z,f,w),m=o.w||350;if(q>m)z*=m/q;return `<text x="${x}" y="${y}" font-size="${z}" font-family="${f}" font-weight="${w}" fill="${c}"${o.an?` text-anchor="${o.an}"`:''}>${esc(t)}</text>`};
+const MC=document.createElement('canvas').getContext('2d'),TK=.74/150,own=t=>[...t].every(c=>GT[c]),tw=t=>[...t].reduce((a,c)=>a+GT[c][0]+10,-10);
+const wid=(t,z,f,w)=>{if(f===HF){t=caps(t);if(own(t))return tw(t)*TK*z;f=BF}MC.font=`${w} ${z}px ${f}`;return MC.measureText(t).width};
+/* Zeile in eigener Schrift als Pfade: so stimmt auch das geteilte Bild. Unbekannte Zeichen fallen auf die Systemschrift zurueck */
+const line=(t,x,y,z,c)=>{let X=0;const k=TK*z;return `<g transform="translate(${(+x).toFixed(1)} ${(y-150*k).toFixed(1)}) scale(${k.toFixed(4)})" fill="${c}">${[...t].map(q=>{const g=GT[q],r=g[1]?`<path transform="translate(${X.toFixed(1)})" d="${g[1]}"/>`:'';X+=g[0]+10;return r}).join('')}</g>`};
+const tx=(t,x,y,z,c,o={})=>{const f=o.f||HF,w=o.wt||800,q=wid(t,z,f,w),m=o.w||350,l=Math.min(1,m/q);z*=l;const u=f===HF&&caps(t);if(u&&own(u))return line(u,o.an==='middle'?x-q*l/2:x,y,z,c);return `<text x="${x}" y="${y}" font-size="${z}" font-family="${BF}" font-weight="${w}" fill="${c}"${o.an?` text-anchor="${o.an}"`:''}>${esc(t)}</text>`};
+/* Umlaufende Schrift auf einem Kreis */
+const ring=(t,r,z,c)=>{t=caps(t);if(!own(t))t=[...t].filter(q=>GT[q]).join('');const k=TK*z,n=Math.max(1,Math.floor(2*Math.PI*r/((tw(t)+10)*k))),u=t.repeat(n),W=(tw(u)+10)*k,g=2*Math.PI/W;let X=0;return `<g fill="${c}">`+[...u].map(q=>{const[w,d]=GT[q],a=(X+w*k/2)*g*180/Math.PI;X+=(w+10)*k;return d?`<path transform="rotate(${a.toFixed(2)}) translate(${(-w*k/2).toFixed(2)} ${(-r-75*k).toFixed(2)}) scale(${k.toFixed(4)})" d="${d}"/>`:''}).join('')+'</g>'};
 const brk=(t,z,m,f,w)=>{const l=[''];for(const q of t.split(' ')){const n=(l.at(-1)+' '+q).trim();if(wid(n,z,f,w)>m&&l.at(-1))l.push(q);else l[l.length-1]=n}return l};
 /* Mehrzeilig; up: y ist die letzte Zeile */
 const mt=(t,x,y,z,c,o={})=>{const f=o.f||HF,w=o.wt||800,l=brk(t,z,o.w||350,f,w),h=z*(o.lh||1);return{n:l.length,h:l.length*h,s:l.map((q,i)=>tx(q,x,y+(o.up?i-l.length+1:i)*h,z,c,{...o,f,wt:w})).join('')}};
@@ -537,8 +596,8 @@ const cap=t=>t[0].toUpperCase()+t.slice(1);
 /* Untergrund je Welt */
 const rnd=(i,k)=>{const v=Math.sin(i*127.1+k*311.7)*43758.5453;return v-Math.floor(v)};
 function ground(s,H,i){const n=LOOKS[look].name,o=[];
-  if(n==='Stahl')for(let x=39;x<390;x+=39)o.push(R(x,0,1,H,s.fg)+(x<H?'':''));
-  if(n==='Beton')for(let k=0;k<5;k++)o.push(O((rnd(i,k)*390).toFixed(0),(rnd(i,k+9)*H).toFixed(0),2.500,s.fg));
+  if(n==='Stahl')for(let x=39;x<390;x+=39)o.push(R(x,0,1,H,s.fg));
+  if(n==='Beton')for(let k=1;k<4;k++){const y=H*k/4;o.push(R(0,y,390,1.200,s.fg));for(const X of[24,366])o.push(O(X,y-22,3,s.fg),O(X,y+22,3,s.fg))}
   if(n==='Oliv')for(let k=1;k<15;k++){const r=k*30,x=i%2?60:330,y=H*(i%3?.7:.35);o.push(`<path d="M${x-r} ${y}C${x-r*.9} ${y-r*1.2} ${x+r*.5} ${y-r*.8} ${x+r*1.1} ${y-r*.2}S${x+r*.4} ${y+r*1.1} ${x-r*.3} ${y+r*.9}S${x-r*1.1} ${y+r*.5} ${x-r} ${y}Z" fill="none" stroke="${s.fg}" stroke-width="1.200"/>`)}
   if(n==='Mono')for(let y=5;y<H;y+=11)for(let x=(y/11|0)%2?5.500:0;x<392;x+=11){const r=3.6*(1-Math.hypot(x-(i%2?0:390),y-(i%3?H:0))/330);if(r>.45)o.push(O(x,y,r.toFixed(1),s.fg))}
   const g=Array.from({length:n==='Beton'?420:170},(_,k)=>R((rnd(k,i+1)*390).toFixed(0),(rnd(k,i+40)*H).toFixed(0),(rnd(k,3)*1.5+.5).toFixed(1),(rnd(k,5)*1.5+.5).toFixed(1),s.fg)).join('');
@@ -550,36 +609,36 @@ function lift(f,s,y0,y1,v,W=340){const h=y1-y0,k=h*.5/180,a=thingArt(f,s,W,h*.56
 function slides(f){
   const o=[],x=20,add=(say,art)=>o.push({say,art}),sum=kgs(f.sum),t=f.sum>0&&thing(f.sum);
   const introT=f.n?`${pl(f.n,'Einheit','Einheiten')}, die erste am ${dlong(f.first)}.`:'Geloggt ist noch nichts. Deine alten Werte erzählen trotzdem was.';
-  add(`Dein Jahr ${f.y} im Training. ${introT}`,(s,H,T,B)=>{const h=Math.min(300,(H-T-B-124)/2),w=gw('20')*h/150+12,p=pa(introT,x,H-B-8,s.fg,{up:1});
-    return `<g transform="translate(330 ${T+h+10})"><g class="spin">${plate(216,s)}</g></g>`+zahl(f.y.slice(0,2),x,T+6,w,h,s)+zahl(f.y.slice(2),x,T+h+20,w,h,s,{d:.18})+an('left',.45,tx('Dein Jahr im Training',x,H-B-p.h-8,44,s.fg)+p.s)});
-  if(f.sum>0)add(`Du hast ${nf(sum[0],sum[1])} ${sum[2]} bewegt. Im Schnitt ${nf(f.sum/f.n)} kg pro Einheit.`,(s,H,T,B)=>{const n=nf(sum[0],sum[1]),k=nz(n,346,170),h=150*k,y=H-B-168-h,c=[s.a,s.b,s.c];let g='';for(let i=1,q=y-h*1.16;q>-h;q-=h*1.16,i++)g+=`<g class="tick${i%2?' r':''}" style="animation-duration:${14+i*3}s"><g transform="translate(${-260*(i%2)} 0)">${[0,1,2].map(j=>zahl(n,-60*i%130+j*(gw(n)*k+22),q,999,h,s,{fill:[i===2?s.a:s.fg],line:i!==2,st:'plain',cls:''})).join('')}</g></g>`;
-    return g+R(0,y-14,390,H,s.bg)+zahl(n,x,y,346,170,s)+an('left',.4,tx(sum[2]==='kg'?'Kilo bewegt':'Tonnen bewegt',x,H-B-60,68,s.fg))+pa(`Im Schnitt ${nf(f.sum/f.n)} kg pro Einheit.`,x,H-B-14,s.fg).s});
-  if(t)add(`${f.open?'Dieses Jahr':f.y} hast du ${t.txt} gestemmt. ${t.name}: rund ${t.kg}.`+(f.open&&t.next?` Nächste Stufe: ${t.next[3]}, noch ${kgTxt(t.next[0]-f.sum)}.`:''),(s,H,T,B)=>{const h=mt(t.txt,x,T+92,68,s.fg,{lh:.94}),y=T+92+h.h,i=ink(s.c,s),p=pa(f.open&&t.next?`Nächste Stufe: ${t.next[3]}, noch ${kgTxt(t.next[0]-f.sum)}.`:`${t.name}: rund ${t.kg}.`,x,H-B-6,i,{up:1,z:16});
-    return R(0,H-B-p.h-26,390,H,s.c)+tx((f.open?'Dieses Jahr':f.y)+' hast du',x,T+28,28,s.fg)+an('left',.1,h.s)+tx('gestemmt.',x,y-30,28,s.fg)+lift(f,s,y-18,H-B-p.h-24,f.sum,378)+p.s});
+  add(`Dein Jahr ${f.y} im Training. ${introT}`,(s,H,T,B)=>{const h=Math.min(300,(H-T-B-132)/2),w=gw('20')*h/150+12,p=pa(introT,x,H-B-8,s.fg,{up:1});
+    return `<g transform="translate(330 ${T+h+10})"><g class="spin">${plate(216,s)}</g></g>`+zahl(f.y.slice(0,2),x,T+6,w,h,s)+zahl(f.y.slice(2),x,T+h+20,w,h,s,{d:.18})+an('left',.45,tx('Dein Jahr im Training',x,H-B-p.h-16,51,s.fg)+p.s)});
+  if(f.sum>0)add(`Du hast ${nf(sum[0],sum[1])} ${sum[2]} bewegt. Im Schnitt ${nf(f.sum/f.n)} kg pro Einheit.`,(s,H,T,B)=>{const n=nf(sum[0],sum[1]),k=nz(n,346,170),h=150*k,y=H-B-106-h*1.14,c=[s.a,s.b,s.c];let g='';for(let i=1,q=y-h*1.16;q>-h;q-=h*1.16,i++)g+=`<g class="tick${i%2?' r':''}" style="animation-duration:${14+i*3}s"><g transform="translate(${-260*(i%2)} 0)">${[0,1,2].map(j=>zahl(n,-60*i%130+j*(gw(n)*k+22),q,999,h,s,{fill:[i===2?s.a:s.fg],line:i!==2,st:'plain',cls:''})).join('')}</g></g>`;
+    return g+R(0,y-14,390,H,s.bg)+zahl(n,x,y,346,170,s)+an('left',.4,tx(sum[2]==='kg'?'Kilo bewegt':'Tonnen bewegt',x,H-B-38,68,s.fg))+pa(`Im Schnitt ${nf(f.sum/f.n)} kg pro Einheit.`,x,H-B-8,s.fg).s});
+  if(t)add(`${f.open?'Dieses Jahr':f.y} hast du ${t.txt} gestemmt. ${t.name}: rund ${t.kg}.`+(f.open&&t.next?` Nächste Stufe: ${t.next[3]}, noch ${kgTxt(t.next[0]-f.sum)}.`:''),(s,H,T,B)=>{const z=Math.min(84,(H-T-B)*.115),h=mt(t.txt,x,T+42+z*.74,z,s.fg,{lh:.94}),y=T+42+z*.74+h.h-z*.94+36,i=ink(s.c,s),p=pa(f.open&&t.next?`Nächste Stufe: ${t.next[3]}, noch ${kgTxt(t.next[0]-f.sum)}.`:`${t.name}: rund ${t.kg}.`,x,H-B-6,i,{up:1});
+    return R(0,H-B-p.h-26,390,H,s.c)+tx((f.open?'Dieses Jahr':f.y)+' hast du',x,T+28,28,s.fg)+an('left',.1,h.s)+tx('gestemmt.',x,y,28,s.fg)+lift(f,s,y+16,H-B-p.h-24,f.sum,378)+p.s});
   if(f.n){const w=[`Längste Serie: ${pl(f.streak,'Woche','Wochen')} am Stück.`,f.fav>=0?`Am liebsten ${['montags','dienstags','mittwochs','donnerstags','freitags','samstags','sonntags'][f.fav]}.`:''].join(' ').trim();
     add(`Du warst ${f.n} mal da. ${w}`,(s,H,T,B)=>{const p=pa(w,x,H-B-8,s.fg,{up:1}),y=T+148,g=(H-B-p.h-20-y)/12,mx=Math.max(...f.days.values(),1);let q='';for(let m=0;m<12;m++){q+=tx('JFMAMJJASOND'[m],x,y+g*(m+.5)+5,14,s.fg);for(let d=1;d<=new Date(+f.y,m+1,0).getDate();d++){const v=f.days.get(`${f.y}-${p2(m+1)}-${p2(d)}`),X=x+22+(d-1)*10.900;const bh=g*(.3+.56*v/mx);q+=v===undefined?R(X-.8,y+g*(m+.5)-2.500,1.600,5,s.b):an('up',.2+d*.02,R(X-4.300,y+g*(m+.5)-bh/2,8.600,bh,v===mx?s.a:s.fg))}}
       return zahl(nf(f.n),x,T+6,170,112,s)+an('left',.3,tx('mal',x+Math.min(170,gw(nf(f.n))*nz(nf(f.n),170,112))+24,T+58,46,s.fg,{w:150})+tx('durchgezogen.',x+Math.min(170,gw(nf(f.n))*nz(nf(f.n),170,112))+24,T+104,46,s.fg,{w:340-24-Math.min(170,gw(nf(f.n))*nz(nf(f.n),170,112))}))+q+p.s})}
   if(f.sets){const per=Math.ceil(f.dots.length/800),w=per>1?`Jeder Punkt sind ${per} Sätze, jede Farbe ein Trainingstag.`:'Jeder Punkt ist ein Satz, jede Farbe ein Trainingstag.';
-    add(`${nf(f.reps)} Wiederholungen in ${pl(f.sets,'Satz','Sätzen')}. ${w}`,(s,H,T,B)=>{const ds=f.dots.filter((_,i)=>i%per===0),ks=[...new Set(f.dots)],n=ds.length,y=H-B-190,r=Math.min(190,(y-T)/2+8),c=[s.fg,s.a,s.b,s.c],q=ds.map((d,i)=>{const a=i*2.39996,z=r*Math.sqrt((i+.5)/n);return O((z*Math.cos(a)).toFixed(1),(z*Math.sin(a)).toFixed(1),Math.min(13,Math.max(2,r*.8/Math.sqrt(n))).toFixed(1),c[ks.indexOf(d)%4])}).join('');
-      return `<g transform="translate(195 ${(T+y+10)/2})"><g class="an"><g class="spin">${q}</g></g></g>`+zahl(nf(f.reps),x,y+20,350,84,s)+an('left',.4,tx('Wiederholungen',x,H-B-44,46,s.fg))+pa(w,x,H-B-8,s.fg,{z:15,up:1}).s})}
+    add(`${nf(f.reps)} Wiederholungen in ${pl(f.sets,'Satz','Sätzen')}. ${w}`,(s,H,T,B)=>{const p=pa(w,x,H-B-8,s.fg,{z:15,up:1}),hb=H-B-p.h-16,ds=f.dots.filter((_,i)=>i%per===0),ks=[...new Set(f.dots)],n=ds.length,y=hb-150,r=Math.min(168,(y-T)/2),c=[s.fg,s.a,s.b,s.c],q=ds.map((d,i)=>{const a=i*2.39996,z=r*Math.sqrt((i+.5)/n);return O((z*Math.cos(a)).toFixed(1),(z*Math.sin(a)).toFixed(1),Math.min(13,Math.max(2,r*.8/Math.sqrt(n))).toFixed(1),c[ks.indexOf(d)%4])}).join('');
+      return `<g transform="translate(195 ${(T+y+10)/2})"><g class="an"><g class="spin">${q}</g></g></g>`+zahl(nf(f.reps),x,hb-51*.74-14-150*nz(nf(f.reps),350,84),350,84,s)+an('left',.4,tx('Wiederholungen',x,hb,51,s.fg))+p.s})}
   if(f.months.filter(Boolean).length>1){const m=Math.max(...f.months),k=f.months.indexOf(m),n=new Date(+f.y,k,1).toLocaleDateString('de-DE',{month:'long'});add(`${n} war dein Monat, mit ${kgTxt(m)}.`,(s,H,T,B)=>{const w=390/12,h=H-T-190;
       return f.months.map((v,i)=>{const q=Math.max(B+18,B+(h-B)*v/m),c=i===k?s.a:s.b;return an('up',.05*i,`<g opacity="${v?1:.28}">${R(i*w+2,H-q,w-4,q+40,v?c:s.fg)}</g>`)+tx('JFMAMJJASOND'[i],(i+.5)*w,H-q-8,17,s.fg,{an:'middle'})}).join('')+an('left',.1,tx(n,x,T+62,76,s.fg))+tx('war dein Monat.',x,T+98,36,s.fg)+pa(kgTxt(m)+' in einem einzigen Monat.',x,T+126,s.fg).s})}
-  if(f.n>1&&f.top.v>0){const tt=thing(f.top.v),d=f.top.d,w=`${d.dayName||'Training'}, ${dlong(d.date)}.`+(tt?` Allein an dem Tag hast du ${tt.txt} gestemmt.`:'');add(`Deine stärkste Einheit: ${nf(f.top.v)} kg. ${w}`,(s,H,T,B)=>{const p=pa(w,x,H-B-8,s.fg,{up:1}),cy=T+100+(H-B-p.h-T-120)/2,r=Math.min(178,(H-B-p.h-T-110)/2),i=ink(s.b,s),n=nf(f.top.v);
-      return `<g transform="translate(195 ${cy})"><g class="spin">${Array.from({length:16},(_,k)=>`<path transform="rotate(${k*22.5})" d="M0 0L-38 -760H38Z" fill="${s.a}"/>`).join('')}</g></g>`+R(0,H-B-p.h-26,390,H,s.bg)+R(0,0,390,T+88,s.bg)+tx('Stärkste Einheit',x,T+44,52,s.fg)+tx('in Kilo',x,T+76,26,s.b)+`<g transform="rotate(-7 195 ${cy})"><g class="an left">${R(-60,cy-r*.52,520,r*1.04,s.fg)}${zahl(n,x+4,cy-r*.36,350-8,r*.72,s,{fill:[s.bg],st:'plain',mid:1,cls:''})}</g></g>`+p.s})}
+  if(f.n>1&&f.top.v>0){const tt=thing(f.top.v),d=f.top.d,w=`${d.dayName||'Training'}, ${dlong(d.date)}.`+(tt?` Allein an dem Tag hast du ${tt.txt} gestemmt.`:'');add(`Deine stärkste Einheit: ${nf(f.top.v)} kg. ${w}`,(s,H,T,B)=>{const p=pa(w,x,H-B-8,s.fg,{up:1}),cy=T+104+(H-B-p.h-T-124)/2,r=Math.min(178,(H-B-p.h-T-110)/2),i=ink(s.b,s),n=nf(f.top.v);
+      return `<g transform="translate(195 ${cy})"><g class="spin">${Array.from({length:16},(_,k)=>`<path transform="rotate(${k*22.5})" d="M0 0L-38 -760H38Z" fill="${s.a}"/>`).join('')}</g></g>`+R(0,H-B-p.h-26,390,H,s.bg)+R(0,0,390,T+98,s.bg)+tx('Stärkste',x,T+38,51,s.fg)+tx('Einheit in Kilo',x,T+82,51,s.fg)+`<g transform="rotate(-7 195 ${cy})"><g class="an left">${R(-60,cy-r*.52,520,r*1.04,s.fg)}${zahl(n,x+4,cy-r*.36,350-8,r*.72,s,{fill:[s.bg],st:'plain',mid:1,cls:''})}</g></g>`+p.s})}
   if(f.most.length>1)add('Hier kam das meiste zusammen: '+f.most.map(v=>`${v.name} ${kgTxt(v.v)}`).join(', ')+'.',(s,H,T,B)=>{const y0=T+96,h=H-B-y0+B*.96,q=f.most.map(v=>.6+v.v/f.most[0].v),S=q.reduce((a,b)=>a+b);let y=y0;
-      return tx('Das meiste',x,T+38,44,s.fg)+tx('Gewicht',x,T+80,44,s.fg)+f.most.map((v,i)=>{const e=[s.a,s.b,s.c][i],c=ink(e,s),hh=(H-B+6-y0)*q[i]/S,last=i===f.most.length-1,g=an('left',.12*i,R(-60,y,520,hh+(last?B+40:1),e)+`<g opacity=".2">${zahl(String(i+1),270,y+hh*.08,140,hh*1.150,s,{fill:[c],st:'plain',cls:''})}</g>`+tx(kgTxt(v.v),x,y+hh/2+4,Math.min(54,hh*.44),c,{w:330})+tx(v.name,x,y+hh/2+30,20,c,{f:BF,wt:700,w:330}));y+=hh;return g}).join('')});
+      return tx('Das meiste',x,T+38,51,s.fg)+tx('Gewicht',x,T+82,51,s.fg)+f.most.map((v,i)=>{const e=[s.a,s.b,s.c][i],c=ink(e,s),hh=(H-B+6-y0)*q[i]/S,last=i===f.most.length-1,g=an('left',.12*i,R(-60,y,520,hh+(last?B+40:1),e)+`<g opacity=".2">${zahl(String(i+1),370-gw(String(i+1))*hh*.76/150,y+hh*.12,200,hh*.76,s,{fill:[c],st:'plain',cls:''})}</g>`+tx(kgTxt(v.v),x,y+hh/2+4,Math.min(58,hh*.46),c,{w:270})+tx(v.name,x,y+hh/2+31,19,c,{f:BF,wt:700,w:330}));y+=hh;return g}).join('')});
   if(f.up.length)add('Deine größten Fortschritte: '+f.up.map(u=>`${u.name} plus ${u.pc} Prozent, von ${setTxt(u.mode,u.s0)} auf ${setTxt(u.mode,u.s)}${side(u.mode)}`).join('; ')+'. Verglichen ist das geschätzte Maximum.',(s,H,T,B)=>{const y=T+104,h=(H-B-y-34)/f.up.length;
-      return `<g>${[0,1,2,3,4,5].map(i=>`<g class="an" style="animation-delay:${.05*i}s"><path d="M195 ${H-i*150-240}L430 ${H-i*150}V${H-i*150+62}L195 ${H-i*150-178}L-40 ${H-i*150+62}V${H-i*150}Z" fill="${s.c}" opacity=".55"/></g>`).join('')}</g>`+R(0,0,390,T+90,s.bg)+tx('Stärker',x,T+38,44,s.fg)+tx('geworden',x,T+80,44,s.fg)+f.up.map((u,i)=>{const e=[s.a,s.fg,s.b][i],c=ink(e,s),hh=Math.min(h-14,150),Y=y+i*h+(h-hh)/2;return `<g transform="rotate(${[-3,2,-2][i]} 195 ${Y+hh/2})">${an('left',.12*i,R(-30,Y,450,hh,e)+zahl(`+${u.pc}%`,x+4,Y+hh*.13,240,hh*.4,s,{fill:[c],st:'plain',cls:''})+tx(u.name,x+4,Y+hh*.74,Math.min(28,hh*.23),c,{w:340})+tx(`${setTxt(u.mode,u.s0)}  →  ${setTxt(u.mode,u.s)}${side(u.mode)}`,x+4,Y+hh*.92,Math.min(17,hh*.145),c,{f:BF,wt:700,w:340}))}</g>`}).join('')+R(0,H-B-24,390,H,s.bg)+pa('Geschätztes Maximum, erster gegen besten Eintrag.',x,H-B-4,s.fg,{z:14,up:1}).s});
-  if(f.heavy)add(`Dein schwerster Satz: ${f.heavy.name}, ${nf(f.heavy.s.w,2)} kg${side(f.heavy.mode)}, ${pl(f.heavy.s.r,'Wiederholung','Wiederholungen')}, ${dlong(f.heavy.date)}.`,(s,H,T,B)=>{const nm=mt(f.heavy.name,x,H-B-38,42,s.fg,{up:1,lh:.98}),y1=H-B-38-nm.h,r=Math.min(196,(y1-T-54)/2),cy=T+50+(y1-T-50)/2,i=ink(s.a,s),e=s.b,round=(f.heavy.name+'  •  ').repeat(12),R0=r*.8,n=nf(f.heavy.s.w,2);
-      return tx('Dein schwerster Satz',x,T+36,42,s.fg)+`<g transform="translate(195 ${cy})">${an('drop',0,O(0,0,r,s.a)+O(0,0,r*.72,i)+O(0,0,r*.7,e)+`<defs><path id="rd" d="M0 ${-R0}A${R0} ${R0} 0 1 1 -.1 ${-R0}"/></defs><g class="spin"><text font-size="${r*.15}" font-family="${HF}" font-weight="800" fill="${i}"><textPath href="#rd" textLength="${(2*Math.PI*R0*.985).toFixed(0)}" lengthAdjust="spacing">${esc((q=>{const l=Math.max(1,Math.round(2*Math.PI*R0/(wid(q,r*.15,HF,800)*1.06)));return q.repeat(l)})(f.heavy.name+'  •  '))}</textPath></text></g>`+zahl(n,-r*.54,-r*.34,r*1.08,r*.52,s,{fill:[ink(e,s)],st:'plain',mid:1,cls:''})+tx('Kilo',0,r*.46,r*.26,ink(e,s),{an:'middle'}))}</g>`+nm.s+pa(`${pl(f.heavy.s.r,'Wiederholung','Wiederholungen')}${side(f.heavy.mode)?', Last'+side(f.heavy.mode):''}, ${dlong(f.heavy.date)}.`,x,H-B-8,s.fg).s});
-  if(f.records)add(`${f.records} neue Rekorde. So oft hast du alles übertroffen, was davor im Logbuch stand.`,(s,H,T,B)=>{const n=nf(f.records),band=(y,a,c,r)=>`<g transform="rotate(${a} 195 ${y})">${R(-120,y-25,640,50,c)}<g class="tick${r?' r':''}"><text x="${r?-380:-120}" y="${y+12}" font-size="34" font-family="${HF}" font-weight="800" fill="${ink(c,s)}" textLength="${260*5}" lengthAdjust="spacing">${'Neuer Rekord   /   '.repeat(5)}</text></g></g>`,p=pa('So oft hast du alles übertroffen, was davor im Logbuch stand.',x,H-B-8,s.fg,{up:1}),c=T+(H-B-p.h-T)/2-14,h=Math.min(230,H-T-B-300);
-      return band(T+58,-9,s.a)+band(T+118,6,s.fg,1)+zahl(n,x,c-h/2+34,350,h,s,{mid:1})+band(H-B-p.h-66,-7,s.c)+tx(f.records===1?'neuer Rekord':'neue Rekorde',195,c+h/2+74,1,s.bg,{an:'middle'})+p.s});
+      return `<g>${[0,1,2,3,4,5].map(i=>`<g class="an" style="animation-delay:${.05*i}s"><path d="M195 ${H-i*150-240}L430 ${H-i*150}V${H-i*150+62}L195 ${H-i*150-178}L-40 ${H-i*150+62}V${H-i*150}Z" fill="${s.c}" opacity=".55"/></g>`).join('')}</g>`+R(0,0,390,T+90,s.bg)+tx('Stärker',x,T+38,51,s.fg)+tx('geworden',x,T+82,51,s.fg)+f.up.map((u,i)=>{const e=[s.a,s.fg,s.b][i],c=ink(e,s),hh=Math.min(h-14,150),Y=y+i*h+(h-hh)/2;return `<g transform="rotate(${[-3,2,-2][i]} 195 ${Y+hh/2})">${an('left',.12*i,R(-30,Y,450,hh,e)+zahl(`+${u.pc}%`,x+4,Y+hh*.13,240,hh*.4,s,{fill:[c],st:'plain',cls:''})+tx(u.name,x+4,Y+hh*.74,Math.min(28,hh*.23),c,{w:340})+tx(`${setTxt(u.mode,u.s0)}  →  ${setTxt(u.mode,u.s)}${side(u.mode)}`,x+4,Y+hh*.92,Math.min(17,hh*.145),c,{f:BF,wt:700,w:340}))}</g>`}).join('')+R(0,H-B-24,390,H,s.bg)+pa('Geschätztes Maximum im Vergleich.',x,H-B-4,s.fg,{z:15,up:1}).s});
+  if(f.heavy)add(`Dein schwerster Satz: ${f.heavy.name}, ${nf(f.heavy.s.w,2)} kg${side(f.heavy.mode)}, ${pl(f.heavy.s.r,'Wiederholung','Wiederholungen')}, ${dlong(f.heavy.date)}.`,(s,H,T,B)=>{const nm=mt(f.heavy.name,x,H-B-38,42,s.fg,{up:1,lh:.98}),y1=H-B-38-nm.h,r=Math.min(196,(y1-T-54)/2),cy=T+50+(y1-T-50)/2,i=ink(s.a,s),e=s.b,R0=r*.86,n=nf(f.heavy.s.w,2);
+      return tx('Schwerster Satz',x,T+38,51,s.fg)+`<g transform="translate(195 ${cy})">${an('drop',0,O(0,0,r,s.a)+O(0,0,r*.72,i)+O(0,0,r*.7,e)+`<g class="spin">${ring(f.heavy.name+'  •  ',R0,r*.19,i)}</g>`+zahl(n,-r*.54,-r*.34,r*1.08,r*.52,s,{fill:[ink(e,s)],st:'plain',mid:1,cls:''})+tx('Kilo',0,r*.46,r*.26,ink(e,s),{an:'middle'}))}</g>`+nm.s+pa(`${pl(f.heavy.s.r,'Wiederholung','Wiederholungen')}${side(f.heavy.mode)?', Last'+side(f.heavy.mode):''}, ${dlong(f.heavy.date)}.`,x,H-B-8,s.fg).s});
+  if(f.records)add(`${f.records} neue Rekorde. So oft hast du alles übertroffen, was davor im Logbuch stand.`,(s,H,T,B)=>{const n=nf(f.records),NR='NEUER REKORD  /  ',tz=260/((tw(NR)+10)*TK),band=(y,a,c,r)=>`<g transform="rotate(${a} 195 ${y})">${R(-120,y-25,640,50,c)}<g class="tick${r?' r':''}">${[0,1,2,3,4].map(j=>line(NR,(r?-380:-120)+260*j,y+tz*.37,tz,ink(c,s))).join('')}</g></g>`,p=pa('So oft hast du alles übertroffen, was davor im Logbuch stand.',x,H-B-8,s.fg,{up:1}),y0=T+166,y1=H-B-p.h-166,h=150*nz(n,350,Math.min(230,y1-y0)),y=y0+(y1-y0-h)/2;
+      return band(T+58,-9,s.a)+band(T+118,6,s.fg,1)+zahl(n,x,y,350,h,s,{mid:1})+band(H-B-p.h-66,-7,s.c)+tx(f.records===1?'neuer Rekord':'neue Rekorde',195,y+h+48,44,s.fg,{an:'middle'})+p.s});
   if(f.bw.length)add('Du gegen die Schwerkraft: '+f.bw.map(b=>`${b.name} ${b.r?b.r+' Wiederholungen':''}${b.x?' mit Zusatzgewicht '+setTxt('bw',b.x):''}`).join(', ')+'.',(s,H,T,B)=>{const n=f.bw.length,rh=62,y0=H-B-n*rh-4,k=Math.min(1.650,(y0-T-122)/256),X=212,r0=Math.min(172,104*k);
-      return tx('Du gegen die',x,T+38,44,s.fg)+tx('Schwerkraft',x,T+80,44,s.fg)+`<g class="an">${O(X,T+104+128*k,r0,s.c)}</g>`+scan(X-r0-2,T+104+128*k,r0*2+4,r0+2,s.bg,9,.7)+`<g transform="translate(${X-100*k} ${T+98}) scale(${k})">${R(-160,8,560,7,s.fg)}${hang(s)}</g>`+R(0,y0-12,390,H,s.bg)+f.bw.map((b,i)=>{const y=y0+i*rh,N=b.r?String(b.r):'+'+nf(b.x.w,2);return an('left',.1*i,zahl(N,x,y,96,46,s,{fill:[s.fg],cls:'',st:'plain',end:0})+tx(b.name,x+112,y+(b.x&&b.r?22:32),28,s.fg,{w:236})+(b.x?tx(b.r?`mit Zusatz ${setTxt('bw',b.x)}`:`${b.x.r} Wdh.`,x+112,y+44,16,s.fg,{f:BF,wt:600,w:236}):''))}).join('')});
+      return tx('Du gegen die',x,T+38,51,s.fg)+tx('Schwerkraft',x,T+82,51,s.fg)+`<g class="an">${O(X,T+104+128*k,r0,s.c)}</g>`+scan(X-r0-2,T+104+128*k,r0*2+4,r0+2,s.bg,9,.7)+`<g transform="translate(${X-100*k} ${T+98}) scale(${k})">${R(-160,8,560,7,s.fg)}${hang(s)}</g>`+R(0,y0-12,390,H,s.bg)+f.bw.map((b,i)=>{const y=y0+i*rh,N=b.r?String(b.r):'+'+nf(b.x.w,2);return an('left',.1*i,zahl(N,x,y,96,46,s,{fill:[s.fg],cls:'',st:'plain',end:0})+tx(b.name,x+112,y+(b.x&&b.r?24:35),33,s.fg,{w:238})+(b.x?tx(b.r?`mit Zusatz ${setTxt('bw',b.x)}`:`${b.x.r} Wdh.`,x+112,y+44,16,s.fg,{f:BF,wt:600,w:236}):''))}).join('')});
   const cr=cardRows(f);
   add(`Dein Jahr ${f.y} auf einem Plakat: `+cr.map(r=>r[0]+' '+r[1]).join(', '),(s,H,T,B)=>{const l=cr.slice(0,6),rh=Math.min(54,(H-T-B)*.088),rows=Math.ceil(l.length/2),y0=H-B-rows*rh,cc=ink(s.c,s),n=nf(sum[0],sum[1]),hy=f.sum>0?Math.min(88,150*nz(n,350,88)):0,g=[];
       g.push(R(0,y0-22,390,H,s.c));l.forEach((r,i)=>{const X=x+(i%2)*182,Y=y0+(i/2|0)*rh;g.push(tx(r[1],X,Y+rh*.46,rh*.54,cc,{w:166})+tx(r[0],X,Y+rh*.8,14,cc,{f:BF,wt:600,w:166}))});
-      if(f.sum>0){g.push(tx('Mein Trainingsjahr '+f.y,x,T+26,30,s.fg),zahl(n,x,T+40,350,88,s),tx((sum[2]==='kg'?'Kilo':'Tonnen')+' bewegt',x,T+hy+74,32,s.fg),t?tx(`Das ist wie ${t.txt} stemmen.`,x,T+hy+97,17,s.fg,{f:BF,wt:600}):'');g.push(lift(f,s,T+hy+104,y0-20,f.sum,300))}
+      if(f.sum>0){g.push(tx('Mein Trainingsjahr '+f.y,x,T+26,30,s.fg),zahl(n,x,T+40,350,88,s),tx((sum[2]==='kg'?'Kilo':'Tonnen')+' bewegt',x,T+hy+88,36,s.fg),t?tx(`Das ist wie ${t.txt} stemmen.`,x,T+hy+112,17,s.fg,{f:BF,wt:600}):'');g.push(lift(f,s,T+hy+121,y0-20,f.sum,300))}
       else g.push(zahl(f.y,x,T+4,350,130,s),tx('Mein Trainingsjahr',x,T+4+150*nz(f.y,350,130)+54,38,s.fg),lift(f,s,T+4+150*nz(f.y,350,130)+70,y0-20,0,330));
       return g.join('')});
   return o}
@@ -592,7 +651,7 @@ const svg=(i,H,T,B,x='')=>{const s=sch(i);return `<svg xmlns="http://www.w3.org/
 function drawYear(){
   const Y=years(),n=new Date();if(!Y.includes(yrPick))yrPick=n.getMonth()===0&&Y[0]===String(n.getFullYear())&&Y[1]?Y[1]:Y[0];
   $('yr').hidden=!Y.length;if(!Y.length)return;const f=facts(yrPick),s=sch(3);vars($('yr'),s);
-  $('yr').innerHTML=`<svg viewBox="0 -24 200 190" aria-hidden="true">${zahl(f.y.slice(2),0,0,180,150,s,{cls:''})}</svg><h2>Dein Jahr ${yrPick}</h2><p>${f.n?`${pl(f.n,'Einheit','Einheiten')}, ${kgTxt(f.sum)} und ein paar Überraschungen.`:'Deine Fortschritte und Bestwerte als Plakate.'}</p>${Y.length>1?`<div class="chips">${Y.map(y=>`<button type="button" data-y="${y}" aria-pressed="${y===yrPick}">${y}</button>`).join('')}</div>`:''}<button type="button" class="btn" id="yrgo">Rückblick ansehen</button>`;
+  $('yr').innerHTML=`<svg viewBox="26 84 248 170" aria-hidden="true">${R(28,157,244,8,s.fg,4)}${[[48,58],[68,74],[252,58],[232,74]].map(([X,h],i)=>R(X-8,161-h,16,2*h,i%2?s.a:s.b,6)).join('')}${at(95,154,.55,lifter(s))}</svg><h2>Dein Jahr ${yrPick}</h2><p>${f.n?`${pl(f.n,'Einheit','Einheiten')}, ${kgTxt(f.sum)} und ein paar Überraschungen.`:'Deine Fortschritte und Bestwerte als Plakate.'}</p>${Y.length>1?`<div class="chips">${Y.map(y=>`<button type="button" data-y="${y}" aria-pressed="${y===yrPick}">${y}</button>`).join('')}</div>`:''}<button type="button" class="btn" id="yrgo">Rückblick ansehen</button>`;
 }
 function wOpen(){const f=facts(yrPick);W0={f,l:slides(f),i:0,file:null,job:0};document.querySelectorAll('body>*:not(#wrap):not(script)').forEach(e=>e.inert=true);$('wrap').hidden=false;$('wstage').innerHTML='';picks(false);wShow(0)}
 function wClose(){if(!W0)return;W0=null;$('wrap').hidden=true;$('wstage').innerHTML='';document.querySelectorAll('body>*').forEach(e=>e.inert=false);drawYear();$('yrgo')?.focus()}
