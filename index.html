@@ -123,6 +123,9 @@ svg.ch text{fill:var(--mute)}
 @media(max-width:359px){.acts{grid-template-columns:1fr 1fr}.set .step button{flex-basis:28px}.set .step input{font-size:17px}}
 #rest{background:var(--ink);color:var(--dark);display:flex;justify-content:space-between;align-items:center;padding:0 10px 0 20px;margin:0 12px 8px;border-radius:16px;font-weight:600;flex:none}
 #rest span{font-size:28px;line-height:1;margin-left:10px;vertical-align:-3px}#rest button{padding:0 10px;color:#41587c}
+.cardio select{margin:12px 0 10px}.cset{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 54px;gap:6px}
+.ctog{background:var(--field);border-radius:14px;font-weight:600;min-height:52px}.ctog.run{background:var(--ink);color:var(--dark)}
+.cardio .ok svg{display:block;stroke:var(--mute)}.cardio.on .ok svg{stroke:#fff}.cardio #ctime{font-size:21px}.cardio .cnt{flex:none}
 #pmsg:not(:empty){margin-top:10px}
 #goal{font-size:15px;font-weight:600;color:#41587c;margin-left:8px}
 #rest.um{background:var(--pri);color:#fff}#rest.um button{color:#fff}
@@ -198,7 +201,8 @@ html,body{height:100dvh}
   <div class="card yr" id="yr" hidden></div>
   <div class="seg" id="range"></div>
   <div class="hero"><p>Insgesamt bewegt</p><div class="big" style="margin:8px 0 6px"><span id="total">0</span> <small id="totalu">kg</small></div><p id="totals"></p>
-    <div class="duo"><div><p>Einheiten</p><div class="num" id="t-n">0</div></div><div><p>Pro Einheit</p><div class="num"><span id="t-avg">0</span> <small>kg</small></div></div></div></div>
+    <div class="duo"><div><p>Einheiten</p><div class="num" id="t-n">0</div></div><div><p>Pro Einheit</p><div class="num"><span id="t-avg">0</span> <small>kg</small></div></div></div>
+    <div class="duo" id="t-cb" hidden><div><p>Cardio</p><div class="num" id="t-c"></div></div><div><p>Cardio-Einheiten</p><div class="num" id="t-cn"></div></div></div></div>
   <div class="card"><h2 id="volh">Pro Woche</h2><div class="read" id="r-vol" aria-live="polite"></div><svg class="ch" id="c-vol" tabindex="0" role="img"></svg></div>
   <div class="card" id="exsec"><h2>Kraftverlauf</h2>
     <select id="pick" aria-label="Übung" style="margin:12px 0 10px"></select>
@@ -272,6 +276,7 @@ const est=(m,s,b)=>m==='reps'?s.r:load(m,s,b)*(s.r>1?1+s.r/30:1);
 const sesVol=d=>Object.values(d.ex||{}).reduce((a,e)=>a+e.sets.reduce((x,s)=>x+vol(e.mode,s,d.body||0),0),0);
 const all=()=>[...S.values()].sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
 const logs=()=>all().filter(d=>d.kind!=='stand');
+const nSets=d=>Object.values(d.ex||{}).reduce((a,e)=>a+e.sets.length,0),lifts=()=>logs().filter(nSets);
 const bodyAt=s=>{const l=[...K.values()].sort((a,b)=>a.date<b.date?-1:1);let r=l[0]?.kg||0;for(const k of l)if(k.date<=s)r=k.kg;return r};
 const best=(e,b)=>e.sets.reduce((a,s)=>!a||est(e.mode,s,b)>est(e.mode,a,b)?s:a,null);
 const setTxt=(m,s)=>m==='reps'?s.r+' Wdh.':m==='bw'?(s.w?'+'+nf(s.w,2)+' kg × ':'')+s.r+(s.w?'':' Wdh.'):nf(s.w,2)+' kg × '+s.r;
@@ -303,7 +308,7 @@ const resting=()=>work!==D.date&&!planned(D.date)&&!logs().some(d=>d.date===D.da
 const longDay=s=>day(s).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
 function restHtml(){
   let n=D.date,k=0;do n=iso(add(day(n),1));while(!planned(n)&&++k<7);
-  const d=planned(n),m=iso(monday(day(D.date))),e=iso(add(day(m),6)),W=logs().filter(x=>x.date>=m&&x.date<=e),la=d&&logs().filter(x=>x.day===d.key&&x.date<n).pop(),st=(l,v)=>`<div><p>${l}</p><div class="num">${v}</div></div>`,kg=v=>nf(v)+' <small>kg</small>';
+  const d=planned(n),m=iso(monday(day(D.date))),e=iso(add(day(m),6)),W=lifts().filter(x=>x.date>=m&&x.date<=e),la=d&&lifts().filter(x=>x.day===d.key&&x.date<n).pop(),st=(l,v)=>`<div><p>${l}</p><div class="num">${v}</div></div>`,kg=v=>nf(v)+' <small>kg</small>';
   return `<div class="hero"><h2>${m===iso(monday(new Date()))?'Diese Woche':'Woche ab '+day(m).toLocaleDateString('de-DE',{day:'numeric',month:'long'})}</h2><div class="stats two">${st('Einheiten',W.length+' / '+plan.days.length)}${st('Bewegt',kg(W.reduce((a,x)=>a+sesVol(x),0)))}</div></div>`
     +(d?`<div class="card"><p class="mute">Nächstes Training, ${esc(longDay(n))}</p><h2 style="margin:6px 0 0">${esc(d.name)}</h2><div class="stats">${st('Übungen',d.ex.length)}${st('Sätze',d.ex.reduce((a,x)=>a+(+x.sets||1),0))}${st('Letztes Mal',la?kg(sesVol(la)):'–')}</div></div>`:'')
     +`<button type="button" class="btn q" data-rest="1">${D.date<today()?'Training nachtragen':D.date===today()?'Heute trotzdem trainieren':'Trotzdem trainieren'}</button>`}
@@ -403,7 +408,7 @@ $('pk').addEventListener('click',e=>{
   if(e.target.closest('[data-own]')){const name=$('pkq').value.trim().slice(0,80);if(name)pkTake({id:slug(name),name,mode:$('pkm').value})}});
 $('pk').addEventListener('change',e=>{if(e.target.id==='pkm')pkMode=e.target.value});
 function open(date,dk,extra){
-  D={date,day:dk,note:'',rows:{},extra:{},open:D?.day===dk?D.open:undefined};const doc=S.get(sid());D.note=doc?.note||'';
+  D={date,day:dk,note:'',rows:{},extra:{},open:D?.day===dk?D.open:undefined};const doc=S.get(sid());D.note=doc?.note||'';D.cardio=doc?.cardio||null;
   for(const x of exList()){if(x.mode==='bw')D.extra[x.id]=extra?.[x.id]??extra0(x);
     D.rows[x.id]=mkRows(x,doc)}
   if(D.open===undefined)D.open=nextOpen();
@@ -413,9 +418,29 @@ function nextOpen(after){const l=exList(),k=after?l.findIndex(x=>x.id===after)+1
 function saveSession(){
   const old=S.get(sid()),ex={};
   for(const x of exList()){const s=(D.rows[x.id]||[]).filter(r=>r.ok).map(r=>({w:r.w,r:r.r}));if(s.length)ex[x.id]={name:x.name,mode:x.mode,sets:s}}
-  if(!Object.keys(ex).length&&!D.note){if(old)put('sessions/'+sid(),null);return}
-  put('sessions/'+sid(),{date:D.date,day:D.day,dayName:curDay()?.name||old?.dayName||'',kind:'log',body:old?.body||bodyAt(D.date),vest:Object.values(D.extra).some(v=>v>0),note:D.note,ex,...(dayAdj()?{adj:dayAdj()}:{})});
+  if(!Object.keys(ex).length&&!D.note&&!D.cardio){if(old)put('sessions/'+sid(),null);return}
+  put('sessions/'+sid(),{date:D.date,day:D.day,dayName:curDay()?.name||old?.dayName||'',kind:'log',body:old?.body||bodyAt(D.date),vest:Object.values(D.extra).some(v=>v>0),note:D.note,ex,...(D.cardio?{cardio:D.cardio}:{}),...(dayAdj()?{adj:dayAdj()}:{})});
 }
+/* Cardio: Art, Dauer, Haken. Der Timer merkt sich nur Zeitpunkte und laeuft deshalb auch bei geschlossener App weiter */
+const CTYP=['Rennrad','Ergometer','Laufband','Laufen','Gehen','Crosstrainer','Rudergerät','Stepper','Seilspringen','Schwimmen','Boxsack','Anderes'];
+let cd=store.get('tl-cardio')||{};
+const cTxt=c=>c.type+' '+c.min+' min',hmin=m=>m<60?m+' <small>min</small>':Math.floor(m/60)+':'+p2(m%60)+' <small>h</small>';
+const cLast=()=>logs().filter(d=>d.cardio&&d.date<D.date).pop();
+const cSt=()=>{const l=cLast()?.cardio;return{type:D.cardio?.type||l?.type||CTYP[0],min:D.cardio?.min||l?.min||30,acc:0,t0:0,...cd[sid()]}};
+const cSec=c=>Math.min(36000,c.acc+(c.t0?Math.max(0,(Date.now()-c.t0)/1000):0)),clock=s=>{s=Math.floor(s);return(s>=3600?Math.floor(s/3600)+':'+p2(Math.floor(s/60)%60):Math.floor(s/60))+':'+p2(s%60)};
+function cSet(c,ok=!!D.cardio){touched=true;const old=iso(add(new Date(),-14));for(const k in cd)if(k.slice(0,10)<old)delete cd[k];cd[sid()]=c;store.set('tl-cardio',cd);
+  const n=ok?{type:c.type,min:c.min}:null;if(canon(n)!==canon(D.cardio)){D.cardio=n;saveSession();drawWeek()}}
+const cStop=c=>{const s=cSec(c);return{...c,acc:s,t0:0,min:Math.max(1,Math.round(s/60))}};
+function cardioHtml(){const c=cSt(),l=cLast(),on=!!D.cardio,run=!!c.t0;
+  return `<div class="card cardio${on?' on done':''}" id="cardio"><div class="offr"><span><h3>Cardio</h3>${l?`<span class="mute">Zuletzt ${esc(cTxt(l.cardio))}, ${esc(dshort(l.date))}</span>`:''}</span>${on?`<span class="cnt">${c.min} min</span>`:''}</div><select id="ctype" aria-label="Art des Cardiotrainings">${[...new Set([...CTYP,c.type])].map(t=>`<option${t===c.type?' selected':''}>${esc(t)}</option>`).join('')}</select><div class="cols" aria-hidden="true"><span>${run?'Läuft':'Minuten'}</span><span>Timer</span><span>Fertig</span></div><div class="cset">${run?`<div class="fix" id="ctime" role="timer">${clock(cSec(c))}</div>`:`<div class="step"><button type="button" data-c="dec" aria-label="Dauer verringern">−</button><input id="cmin" inputmode="numeric" autocomplete="off" value="${c.min}" aria-label="Dauer in Minuten"><button type="button" data-c="inc" aria-label="Dauer erhöhen">+</button></div>`}<button type="button" class="ctog${run?' run':''}" data-c="tog">${run?'Stopp':c.acc?'Weiter':'Start'}</button><button type="button" class="ok" data-c="ok" aria-pressed="${on}" aria-label="Cardio geschafft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l5 5L19.500 7"/></svg></button></div></div>`}
+function cardioDraw(f){const e=$('cardio');if(!e)return;e.outerHTML=cardioHtml();if(f)$('cardio').querySelector(`[data-c=${f}]`)?.focus({preventScroll:true})}
+$('exs').addEventListener('click',e=>{const a=e.target.closest('[data-c]')?.dataset.c;if(!a)return;let c=cSt();
+  if(a==='tog')cSet(c.t0?cStop(c):{...c,t0:Date.now()});
+  else if(a==='ok'){if(!D.cardio&&!c.t0&&!(c.min>0))return $('cmin').focus();cSet(c.t0?cStop(c):c,!D.cardio||!!c.t0)}
+  else{const m=Math.max(a==='dec'?1:0,Math.min(600,a==='inc'?Math.floor(c.min/5)*5+5:Math.ceil(c.min/5)*5-5));cSet({...c,min:m,acc:c.acc?m*60:0})}
+  cardioDraw(a)});
+$('exs').addEventListener('change',e=>{if(e.target.id==='ctype')cSet({...cSt(),type:e.target.value});if(e.target.id==='cmin')cardioDraw()});
+$('exs').addEventListener('input',e=>{if(e.target.id!=='cmin')return;const m=Math.round(num(e.target.value)),c=cSt();if(m>0&&m<=600){cSet({...c,min:m,acc:c.acc?m*60:0});const p=$('cardio').querySelector('.cnt');if(p)p.textContent=m+' min'}});
 const val=v=>esc(nf(v,2).replace(/\./g,''));
 const step=(id,k,f,v,l,st)=>`<div class="step"><button type="button" data-a="dec" data-f="${f}" data-s="${st}" aria-label="${l} verringern">−</button><input id="s-${esc(id)}-${k}-${f}" data-f="${f}" inputmode="decimal" autocomplete="off" value="${val(v)}" aria-label="${l}"><button type="button" data-a="inc" data-f="${f}" data-s="${st}" aria-label="${l} erhöhen">+</button></div>`;
 const loadTxt=w=>w>0?'+'+nf(w,2)+' kg':'Ohne';
@@ -440,7 +465,7 @@ function drawTraining(){
   $('days').innerHTML=known().filter(x=>plan.days.includes(x)||x.key===D.day).map(x=>`<button type="button" data-d="${esc(x.key)}" aria-pressed="${x.key===D.day}">${esc(x.name)}</button>`).join('');
   const p=$('days').querySelector('[aria-pressed=true]');if(p)$('days').scrollLeft=p.offsetLeft-$('days').offsetLeft-16;
   drawWeek();
-  $('exs').innerHTML=(exList().map(exHtml).join('')||'<div class="empty"><h2>Noch keine Übungen</h2><p>Lege sie unter „Plan“ an.</p></div>')+`<button type="button" class="btn q" data-addex="1">Übung hinzufügen</button>${adjHtml()}<div class="card"><h3>Notiz</h3><textarea id="note" style="margin-top:10px" placeholder="Wie lief es?" aria-label="Notiz zum Training">${esc(D.note)}</textarea></div>`;
+  $('exs').innerHTML=(exList().map(exHtml).join('')||'<div class="empty"><h2>Noch keine Übungen</h2><p>Lege sie unter „Plan“ an.</p></div>')+`<button type="button" class="btn q" data-addex="1">Übung hinzufügen</button>${adjHtml()}${cardioHtml()}<div class="card"><h3>Notiz</h3><textarea id="note" style="margin-top:10px" placeholder="Wie lief es?" aria-label="Notiz zum Training">${esc(D.note)}</textarea></div>`;
   hero();marks();
 }
 function marks(){const x=exOf(D.open),c=x&&card(x.id);if(!c)return;const b=S.get(sid())?.body||bodyAt(D.date),top=Math.max(0,...all().filter(d=>d.date<D.date&&d.ex?.[x.id]).map(d=>est(d.ex[x.id].mode,best(d.ex[x.id],d.body||0),d.body||0)));let run=top;
@@ -452,7 +477,7 @@ function hero(){
   const b=S.get(sid())?.body||bodyAt(D.date),L=[];let v=0,done=0;
   for(const x of exList())D.rows[x.id].forEach((r,i)=>{const q=vol(x.mode,r,b);if(r.ok){v+=q;done++}L.push({q,ok:r.ok,id:x.id+i})});
   $('vol').textContent=nf(v);$('cmp').textContent=done+' / '+L.length;
-  const pr=logs().filter(d=>d.day===D.day&&d.date<D.date).pop();$('prev').innerHTML=pr?nf(sesVol(pr))+' <small>kg</small>':'–';
+  const pr=lifts().filter(d=>d.day===D.day&&d.date<D.date).pop();$('prev').innerHTML=pr?nf(sesVol(pr))+' <small>kg</small>':'–';
   const s=$('bar'),W=s.clientWidth||320,H=96,mid=W/2,grip=Math.min(40,W*.12),n=L.length||1,t=Math.min(16,(mid-grip-20)/n),mx=Math.max(1,...L.map(p=>p.q));
   L.sort((a,b)=>b.ok-a.ok||b.q-a.q);
   let o=`<rect x="0" y="${H/2-2.5}" width="${W}" height="5" rx="2.5" fill="#9fb2d6"/>`;
@@ -500,7 +525,7 @@ const jump=s=>{if(!plan)return;work=null;touched=s!==today();D.open=undefined;op
 $('week').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)jump(b.dataset.go)});
 $('today').addEventListener('click',()=>jump(today()));
 $('days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){open(D.date,b.dataset.d);drawTraining()}});
-function tick(){const s=Math.floor((Date.now()-lastSet)/1000),on=!!lastSet&&s<900&&tab==='training';$('rest').hidden=!on;if(!on)return;const g=plan?.rest||0,um=g>0&&s>=g;$('pause').textContent=Math.floor(s/60)+':'+p2(s%60);$('goal').textContent=g&&!um?'von '+Math.floor(g/60)+':'+p2(g%60):'';$('restl').textContent=um?'Pause um':'Pause';$('rest').classList.toggle('um',um)}
+function tick(){const ct=$('ctime');if(ct&&D)ct.textContent=clock(cSec(cSt()));const s=Math.floor((Date.now()-lastSet)/1000),on=!!lastSet&&s<900&&tab==='training';$('rest').hidden=!on;if(!on)return;const g=plan?.rest||0,um=g>0&&s>=g;$('pause').textContent=Math.floor(s/60)+':'+p2(s%60);$('goal').textContent=g&&!um?'von '+Math.floor(g/60)+':'+p2(g%60):'';$('restl').textContent=um?'Pause um':'Pause';$('rest').classList.toggle('um',um)}
 setInterval(tick,1000);
 $('restx').addEventListener('click',()=>{lastSet=0;tick()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;flush();const t=today();if(plan&&D&&!touched&&D.date!==t)jump(t)});
@@ -533,9 +558,9 @@ function exNames(){const m=new Map();for(const d of plan?.days||[])for(const x o
 const seg=(id,o,v)=>$(id).innerHTML=Object.entries(o).map(([k,t])=>`<button type="button" data-v="${k}" aria-pressed="${k===v}">${t}</button>`).join('');
 function drawVerlauf(){
   drawYear();
-  const L=logs().filter(d=>d.date>=from()),sum=L.reduce((a,d)=>a+sesVol(d),0),big=sum>=10000;
+  const Z=logs().filter(d=>d.cardio&&d.date>=from()),L=lifts().filter(d=>d.date>=from()),sum=L.reduce((a,d)=>a+sesVol(d),0),big=sum>=10000;
   $('total').textContent=big?nf(sum/1000,1):nf(sum);$('totalu').textContent=big?'Tonnen':'kg';
-  $('totals').textContent=!L.length?'Noch keine Einheit im Logbuch':thing(sum)?`Du hast ${thing(sum).txt} gestemmt`:'Seit '+dshort(L[0].date);$('t-n').textContent=L.length;$('t-avg').textContent=nf(L.length?sum/L.length:0);
+  $('totals').textContent=!L.length?'Noch keine Einheit im Logbuch':thing(sum)?`Du hast ${thing(sum).txt} gestemmt`:'Seit '+dshort(L[0].date);$('t-n').textContent=L.length;$('t-avg').textContent=nf(L.length?sum/L.length:0);$('t-cb').hidden=!Z.length;$('t-c').innerHTML=hmin(Z.reduce((a,d)=>a+d.cardio.min,0));$('t-cn').textContent=Z.length;
   seg('range',{3:'3 Monate',6:'6 Monate',all:'Alles'},range);
   const now=monday(new Date()),first=L.length?monday(day(L[0].date)):now,wk=Math.round((now-first)/6048e5)+1,mon=wk>30,B=[];
   if(mon)for(let d=new Date(first.getFullYear(),first.getMonth(),1);d<=new Date();d=new Date(d.getFullYear(),d.getMonth()+1,1))B.push({t:+d,e:+new Date(d.getFullYear(),d.getMonth()+1,1),v:0,l:d.toLocaleDateString('de-DE',{month:'short',year:'2-digit'})});
@@ -552,7 +577,7 @@ function drawVerlauf(){
   const W=[...K.values()].filter(k=>k.date>=from()).sort((a,b)=>a.date<b.date?-1:1).map(k=>({t:+day(k.date),v:k.kg,l:dshort(k.date)}));
   chart('c-kg','r-kg',W,{unit:'kg',name:'Körpergewicht',empty:'Noch kein Körpergewicht eingetragen.'});
   const A=logs().reverse();
-  $('logs').innerHTML=A.slice(0,shown).map(d=>`<div class="log"><div><b>${esc(d.dayName||'Training')}</b><br><span class="mute">${esc(dshort(d.date))}, ${nf(sesVol(d))} kg, ${Object.values(d.ex||{}).reduce((a,e)=>a+e.sets.length,0)} Sätze</span></div><div><button type="button" class="link" data-o="${esc(d.date+'_'+d.day)}">Öffnen</button><button type="button" class="link" data-del="${esc(d.date+'_'+d.day)}">Löschen</button></div></div>`).join('')+(A.length>shown?'<button type="button" class="link" data-more="1">Ältere zeigen</button>':'')||'<p class="mute" style="padding-top:12px">Hier steht jede Einheit, die du loggst.</p>';
+  $('logs').innerHTML=A.slice(0,shown).map(d=>`<div class="log"><div><b>${esc(d.dayName||'Training')}</b><br><span class="mute">${esc(dshort(d.date))}, ${esc([nSets(d)?nf(sesVol(d))+' kg, '+nSets(d)+(nSets(d)===1?' Satz':' Sätze'):'',d.cardio?cTxt(d.cardio):''].filter(Boolean).join(', ')||'Nur Notiz')}</span></div><div><button type="button" class="link" data-o="${esc(d.date+'_'+d.day)}">Öffnen</button><button type="button" class="link" data-del="${esc(d.date+'_'+d.day)}">Löschen</button></div></div>`).join('')+(A.length>shown?'<button type="button" class="link" data-more="1">Ältere zeigen</button>':'')||'<p class="mute" style="padding-top:12px">Hier steht jede Einheit, die du loggst.</p>';
 }
 function drawEx(N=exNames()){
   const x=N.get(pick);if(!x)return;const b=x.mode==='bw',r=x.mode==='reps';if(r)metric='top';
@@ -569,12 +594,11 @@ $('kg').addEventListener('input',()=>$('kgmsg').textContent='');
 $('logs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.more){shown+=20;drawVerlauf()}
   else if(b.dataset.o){const d=S.get(b.dataset.o);if(d){touched=true;open(d.date,d.day);go('training')}}
-  else if(b.dataset.del){if(b.dataset.sure){put('sessions/'+b.dataset.del,null);delete adj[b.dataset.del];store.set('tl-adj',adj);if(D&&sid()===b.dataset.del)open(D.date,D.day);drawVerlauf()}else{b.dataset.sure=1;b.textContent='Wirklich?';setTimeout(()=>{delete b.dataset.sure;b.textContent='Löschen'},4000)}}});
+  else if(b.dataset.del){if(b.dataset.sure){put('sessions/'+b.dataset.del,null);delete adj[b.dataset.del];store.set('tl-adj',adj);delete cd[b.dataset.del];store.set('tl-cardio',cd);if(D&&sid()===b.dataset.del)open(D.date,D.day);drawVerlauf()}else{b.dataset.sure=1;b.textContent='Wirklich?';setTimeout(()=>{delete b.dataset.sure;b.textContent='Löschen'},4000)}}});
 
 /* Jahresrueckblick: rechnet nur aus den Eintraegen auf dem Geraet, Seiten ohne Daten entfallen */
 const pl=(n,a,b)=>nf(n)+' '+(n===1?a:b),dlong=s=>day(s).toLocaleDateString('de-DE',{day:'numeric',month:'long'});
 const kgs=v=>v>=10000?[v/1000,1,'Tonnen']:[v,0,'kg'],kgTxt=v=>{const[a,b,c]=kgs(v);return nf(a,b)+' '+c};
-const nSets=d=>Object.values(d.ex||{}).reduce((a,e)=>a+e.sets.length,0);
 const years=()=>[...new Set(all().filter(nSets).map(d=>d.date.slice(0,4)))].reverse();
 /* Vergleiche: ab kg, einer (Akkusativ), mehrere, Name, Gewicht. Abgerundet, damit es nie zu viel verspricht */
 const THINGS=[[480,'einen Konzertflügel','Konzertflügel','Konzertflügel','480 kg'],[1100,'einen Kleinwagen','Kleinwagen','Kleinwagen','1,1 t'],[2000,'ein Nashorn','Nashörner','Nashorn','2 t'],[6000,'einen Elefanten','Elefanten','Elefant','6 t'],[12000,'einen Linienbus','Linienbusse','Linienbus','12 t'],[60000,'einen Kampfpanzer','Kampfpanzer','Kampfpanzer','60 t'],[84000,'eine Lokomotive','Lokomotiven','Lokomotive','84 t'],[150000,'einen Blauwal','Blauwale','Blauwal','150 t'],[204000,'die Freiheitsstatue','Freiheitsstatuen','Freiheitsstatue ohne Sockel','204 t'],[420000,'die Raumstation ISS','Raumstationen','Raumstation ISS','420 t'],[570000,'einen vollbeladenen Airbus A380','vollbeladene Airbus A380','Airbus A380, vollbeladen','570 t'],[2000000,'ein Space Shuttle beim Start','Space Shuttles beim Start','Space Shuttle beim Start','2.000 t'],[2900000,'eine vollgetankte Mondrakete','vollgetankte Mondraketen','Mondrakete Saturn V, vollgetankt','2.900 t'],[10100000,'den Eiffelturm','Eiffeltürme','Eiffelturm','10.100 t']];
@@ -862,7 +886,7 @@ function check(t){
   for(const[k,v]of Object.entries(j.docs)){const[c,i]=k.split('/');let ok=!!v&&id.test(i);
     if(c==='plan')ok=i==='current'&&N(v.vest)&&Array.isArray(v.days)&&v.days.length>0&&v.days.every(DY)&&(v.off===undefined||(Array.isArray(v.off)&&v.off.every(DY)))&&(v.rest===undefined||N(v.rest));
     else if(c==='weights')ok&&=dt.test(v.date)&&i===v.date&&N(v.kg);
-    else if(c==='sessions')ok&&=dt.test(v.date)&&id.test(v.day)&&i===v.date+'_'+v.day&&N(v.body)&&T(v.note)&&T(v.label)&&T(v.dayName)&&(v.adj===undefined||(Array.isArray(v.adj)&&v.adj.every(X)))&&!!v.ex&&Object.entries(v.ex).every(([q,e])=>id.test(q)&&T(e.name)&&MODES[e.mode]&&Array.isArray(e.sets)&&e.sets.length>0&&e.sets.every(r=>N(r.w)&&N(r.r)));
+    else if(c==='sessions')ok&&=dt.test(v.date)&&id.test(v.day)&&i===v.date+'_'+v.day&&N(v.body)&&T(v.note)&&T(v.label)&&T(v.dayName)&&(v.adj===undefined||(Array.isArray(v.adj)&&v.adj.every(X)))&&(v.cardio===undefined||(!!v.cardio&&typeof v.cardio.type==='string'&&T(v.cardio.type)&&N(v.cardio.min)))&&!!v.ex&&Object.entries(v.ex).every(([q,e])=>id.test(q)&&T(e.name)&&MODES[e.mode]&&Array.isArray(e.sets)&&e.sets.length>0&&e.sets.every(r=>N(r.w)&&N(r.r)));
     else ok=false;
     if(!ok)throw 0;o[k]=v}
   if(!Object.keys(o).length)throw 0;return o}
@@ -896,6 +920,7 @@ function planText(){
   for(const d of logs().filter(d=>d.date>=seit)){const P=known().find(q=>q.key===d.day)?.ex||[],t=d.adj?[...devs(P,d.adj).map(([x,t])=>x.name+' '+t),...d.adj.filter(q=>!q.alt&&!P.some(x=>x.id===q.id)).map(q=>'zusätzlich '+q.name)]:[];
     if(t.length)A.push('- '+dm(d.date)+' '+d.dayName+': '+t.join(', '));if(d.note)B.push('- '+dm(d.date)+' '+d.dayName+': '+d.note)}
   if(A.length)o.push('','Beim Training spontan geändert (letzte 6 Wochen)',...A);
+  const Cc=logs().filter(d=>d.cardio&&d.date>=seit);if(Cc.length)o.push('','Cardio (letzte 6 Wochen)',...Cc.map(d=>'- '+dm(d.date)+' '+cTxt(d.cardio)));
   if(B.length)o.push('','Notizen (letzte 6 Wochen)',...B);
   o.push('','Für die KI: Der Block unten ist derselbe Plan als Daten für meine Trainings-App. Wenn du den Plan änderst, gib mir den ganzen Block angepasst in einem Codeblock zurück. Behalte key und id bei bestehenden Tagen und Übungen, neue bekommen eine eigene kurze id aus Buchstaben und Ziffern. wd: 0 = Montag bis 6 = Sonntag, je Wochentag höchstens ein Training. mode: one = Last zählt einfach, pair = Last je Hantel oder Seite, bw = Körpergewicht plus Zusatzlast, reps = nur Wiederholungen. sets und w sind Zahlen (w in kg), reps ist Text. rest ist die Pause in Sekunden, off sind beiseitegelegte Trainings.','',JSON.stringify({logbuch:1,docs:{'plan/current':plan}}));
   return o.join('\n')}
