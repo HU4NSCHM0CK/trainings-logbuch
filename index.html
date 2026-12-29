@@ -300,18 +300,19 @@ const known=()=>[...plan.days,...(plan.off||[])];
 const curDay=()=>plan&&known().find(d=>d.key===D?.day);
 const sid=()=>D.date+'_'+D.day;
 const today=()=>iso(new Date());
-function dayFor(s){const l=logs().filter(d=>d.date===s).pop();if(l&&known().some(d=>d.key===l.day))return l.day;const w=(day(s).getDay()+6)%7;return(plan.days.find(d=>d.wd===w)||plan.days.find(d=>d.wd>w)||plan.days[0])?.key}
+function dayFor(s){const T=logs().filter(d=>d.date===s),l=T.filter(nSets).pop()||T.pop();if(l&&known().some(d=>d.key===l.day))return l.day;const w=(day(s).getDay()+6)%7;return(plan.days.find(d=>d.wd===w)||plan.days.find(d=>d.wd>w)||plan.days[0])?.key}
 /* Ruhetag: Wochentag ohne Training im Plan, nichts geloggt und nicht bewusst zum Trainieren geoeffnet */
 let work=null;
 const wdOf=s=>(day(s).getDay()+6)%7,planned=s=>plan.days.find(d=>d.wd===wdOf(s));
-const resting=()=>work!==D.date&&!planned(D.date)&&!logs().some(d=>d.date===D.date);
+const resting=()=>work!==D.date&&!planned(D.date)&&!logs().some(d=>d.date===D.date&&(nSets(d)||d.note||!d.cardio));
 const longDay=s=>day(s).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
 function restHtml(){
   let n=D.date,k=0;do n=iso(add(day(n),1));while(!planned(n)&&++k<7);
   const d=planned(n),m=iso(monday(day(D.date))),e=iso(add(day(m),6)),W=lifts().filter(x=>x.date>=m&&x.date<=e),la=d&&lifts().filter(x=>x.day===d.key&&x.date<n).pop(),st=(l,v)=>`<div><p>${l}</p><div class="num">${v}</div></div>`,kg=v=>nf(v)+' <small>kg</small>';
-  return `<div class="hero"><h2>${m===iso(monday(new Date()))?'Diese Woche':'Woche ab '+day(m).toLocaleDateString('de-DE',{day:'numeric',month:'long'})}</h2><div class="stats two">${st('Einheiten',W.length+' / '+plan.days.length)}${st('Bewegt',kg(W.reduce((a,x)=>a+sesVol(x),0)))}</div></div>`
+  const cm=logs().filter(x=>x.cardio&&x.date>=m&&x.date<=e).reduce((a,x)=>a+x.cardio.min,0),un=st('Einheiten',W.length+' / '+plan.days.length),bw=st('Bewegt',kg(W.reduce((a,x)=>a+sesVol(x),0)));
+  return `<div class="hero"><h2>${m===iso(monday(new Date()))?'Diese Woche':'Woche ab '+day(m).toLocaleDateString('de-DE',{day:'numeric',month:'long'})}</h2><div class="stats${cm?'':' two'}">${cm?bw+un+st('Cardio',hmin(cm)):un+bw}</div></div>`
     +(d?`<div class="card"><p class="mute">Nächstes Training, ${esc(longDay(n))}</p><h2 style="margin:6px 0 0">${esc(d.name)}</h2><div class="stats">${st('Übungen',d.ex.length)}${st('Sätze',d.ex.reduce((a,x)=>a+(+x.sets||1),0))}${st('Letztes Mal',la?kg(sesVol(la)):'–')}</div></div>`:'')
-    +`<button type="button" class="btn q" data-rest="1">${D.date<today()?'Training nachtragen':D.date===today()?'Heute trotzdem trainieren':'Trotzdem trainieren'}</button>`}
+    +cardioHtml()+`<button type="button" class="btn q" data-rest="1">${D.date<today()?'Training nachtragen':D.date===today()?'Heute trotzdem trainieren':'Trotzdem trainieren'}</button>`}
 /* Anpassung fuer einen Tag: eigene Uebungsliste je Einheit, der Plan bleibt unveraendert. null heisst bewusst zurueckgesetzt */
 let adj=store.get('tl-adj')||{};
 const dayAdj=()=>{const a=adj[sid()];return a!==undefined?a:S.get(sid())?.adj||null};
@@ -433,7 +434,7 @@ function cSet(c,ok=!!D.cardio){touched=true;const old=iso(add(new Date(),-14));f
 const cStop=c=>{const s=cSec(c);return{...c,acc:s,t0:0,min:Math.max(1,Math.round(s/60))}};
 function cardioHtml(){const c=cSt(),l=cLast(),on=!!D.cardio,run=!!c.t0;
   return `<div class="card cardio${on?' on done':''}" id="cardio"><div class="offr"><span><h3>Cardio</h3>${l?`<span class="mute">Zuletzt ${esc(cTxt(l.cardio))}, ${esc(dshort(l.date))}</span>`:''}</span>${on?`<span class="cnt">${c.min} min</span>`:''}</div><select id="ctype" aria-label="Art des Cardiotrainings">${[...new Set([...CTYP,c.type])].map(t=>`<option${t===c.type?' selected':''}>${esc(t)}</option>`).join('')}</select><div class="cols" aria-hidden="true"><span>${run?'Läuft':'Minuten'}</span><span>Timer</span><span>Fertig</span></div><div class="cset">${run?`<div class="fix" id="ctime" role="timer">${clock(cSec(c))}</div>`:`<div class="step"><button type="button" data-c="dec" aria-label="Dauer verringern">−</button><input id="cmin" inputmode="numeric" autocomplete="off" value="${c.min}" aria-label="Dauer in Minuten"><button type="button" data-c="inc" aria-label="Dauer erhöhen">+</button></div>`}<button type="button" class="ctog${run?' run':''}" data-c="tog">${run?'Stopp':c.acc?'Weiter':'Start'}</button><button type="button" class="ok" data-c="ok" aria-pressed="${on}" aria-label="Cardio geschafft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l5 5L19.500 7"/></svg></button></div></div>`}
-function cardioDraw(f){const e=$('cardio');if(!e)return;e.outerHTML=cardioHtml();if(f)$('cardio').querySelector(`[data-c=${f}]`)?.focus({preventScroll:true})}
+function cardioDraw(f){const e=$('cardio');if(!e)return;if(resting())$('exs').innerHTML=restHtml();else e.outerHTML=cardioHtml();if(f)$('cardio').querySelector(`[data-c=${f}]`)?.focus({preventScroll:true})}
 $('exs').addEventListener('click',e=>{const a=e.target.closest('[data-c]')?.dataset.c;if(!a)return;let c=cSt();
   if(a==='tog')cSet(c.t0?cStop(c):{...c,t0:Date.now()});
   else if(a==='ok'){if(!D.cardio&&!c.t0&&!(c.min>0))return $('cmin').focus();cSet(c.t0?cStop(c):c,!D.cardio||!!c.t0)}
@@ -524,7 +525,7 @@ $('exs').addEventListener('focusin',e=>e.target.closest('.step')&&e.target.selec
 const jump=s=>{if(!plan)return;work=null;touched=s!==today();D.open=undefined;open(s,dayFor(s));D.open=nextOpen();drawTraining()};
 $('week').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)jump(b.dataset.go)});
 $('today').addEventListener('click',()=>jump(today()));
-$('days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){open(D.date,b.dataset.d);drawTraining()}});
+$('days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){const o=sid(),n=D.date+'_'+b.dataset.d,x=S.get(o);if(o!==n&&(x?x.cardio&&!nSets(x)&&!x.note:cd[o])&&!S.get(n)?.cardio){if(cd[o]){cd[n]=cd[o];delete cd[o];store.set('tl-cardio',cd)}if(x){const c=x.cardio;put('sessions/'+o,null);open(D.date,b.dataset.d);D.cardio=c;saveSession()}}open(D.date,b.dataset.d);drawTraining()}});
 function tick(){const ct=$('ctime');if(ct&&D)ct.textContent=clock(cSec(cSt()));const s=Math.floor((Date.now()-lastSet)/1000),on=!!lastSet&&s<900&&tab==='training';$('rest').hidden=!on;if(!on)return;const g=plan?.rest||0,um=g>0&&s>=g;$('pause').textContent=Math.floor(s/60)+':'+p2(s%60);$('goal').textContent=g&&!um?'von '+Math.floor(g/60)+':'+p2(g%60):'';$('restl').textContent=um?'Pause um':'Pause';$('rest').classList.toggle('um',um)}
 setInterval(tick,1000);
 $('restx').addEventListener('click',()=>{lastSet=0;tick()});
@@ -577,7 +578,7 @@ function drawVerlauf(){
   const W=[...K.values()].filter(k=>k.date>=from()).sort((a,b)=>a.date<b.date?-1:1).map(k=>({t:+day(k.date),v:k.kg,l:dshort(k.date)}));
   chart('c-kg','r-kg',W,{unit:'kg',name:'Körpergewicht',empty:'Noch kein Körpergewicht eingetragen.'});
   const A=logs().reverse();
-  $('logs').innerHTML=A.slice(0,shown).map(d=>`<div class="log"><div><b>${esc(d.dayName||'Training')}</b><br><span class="mute">${esc(dshort(d.date))}, ${esc([nSets(d)?nf(sesVol(d))+' kg, '+nSets(d)+(nSets(d)===1?' Satz':' Sätze'):'',d.cardio?cTxt(d.cardio):''].filter(Boolean).join(', ')||'Nur Notiz')}</span></div><div><button type="button" class="link" data-o="${esc(d.date+'_'+d.day)}">Öffnen</button><button type="button" class="link" data-del="${esc(d.date+'_'+d.day)}">Löschen</button></div></div>`).join('')+(A.length>shown?'<button type="button" class="link" data-more="1">Ältere zeigen</button>':'')||'<p class="mute" style="padding-top:12px">Hier steht jede Einheit, die du loggst.</p>';
+  $('logs').innerHTML=A.slice(0,shown).map(d=>`<div class="log"><div><b>${esc(!nSets(d)&&d.cardio?'Cardio':d.dayName||'Training')}</b><br><span class="mute">${esc(dshort(d.date))}, ${esc([nSets(d)?nf(sesVol(d))+' kg, '+nSets(d)+(nSets(d)===1?' Satz':' Sätze'):'',d.cardio?cTxt(d.cardio):''].filter(Boolean).join(', ')||'Nur Notiz')}</span></div><div><button type="button" class="link" data-o="${esc(d.date+'_'+d.day)}">Öffnen</button><button type="button" class="link" data-del="${esc(d.date+'_'+d.day)}">Löschen</button></div></div>`).join('')+(A.length>shown?'<button type="button" class="link" data-more="1">Ältere zeigen</button>':'')||'<p class="mute" style="padding-top:12px">Hier steht jede Einheit, die du loggst.</p>';
 }
 function drawEx(N=exNames()){
   const x=N.get(pick);if(!x)return;const b=x.mode==='bw',r=x.mode==='reps';if(r)metric='top';
