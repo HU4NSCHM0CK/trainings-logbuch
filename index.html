@@ -20,7 +20,7 @@ body::before{content:'';position:fixed;left:0;right:0;top:0;height:calc(100vh + 
 body{margin:0;color-scheme:dark;color:var(--ink);font:400 16px/1.45 -apple-system,system-ui,"Segoe UI",sans-serif;display:flex;flex-direction:column;overflow:hidden}
 main{flex:1;position:relative;overflow-y:auto;overflow-x:clip;overscroll-behavior:contain}
 h1,h2,h3,.big,.num{font-weight:700;line-height:1.15;margin:0}
-h1,.big,.num,.read b,#rest span,h2,.wnav button{font-family:var(--disp);font-weight:700;letter-spacing:.005em}
+h1,.big,.num,.read b,h2,.wnav button{font-family:var(--disp);font-weight:700;letter-spacing:.005em}
 .big small,.num small{font-family:var(--sys);font-weight:600}
 .week b,.cnt,.step input,.fix,.rec em,.pr0 span,.rec i{font-variant-numeric:tabular-nums}
 h1{font-size:40px;line-height:44px}h2{font-size:28px;line-height:1}h3{font-size:17px}
@@ -122,15 +122,11 @@ svg.ch text{fill:var(--mute)}
 .pkr{display:block;width:100%;text-align:left;padding:11px 0;min-height:48px;border-top:1px solid var(--line)}.pkr b{font-weight:600;display:block}.pkr .mute{display:block}.pkr:disabled{opacity:.5;cursor:default}
 .own{background:var(--field);border-radius:16px;padding:14px;display:grid;gap:10px;margin-top:4px}
 @media(max-width:359px){.acts{grid-template-columns:1fr 1fr}.set .step button{flex-basis:28px}.set .step input{font-size:17px}}
-#rest{background:var(--ink);color:var(--dark);display:grid;grid-template-columns:minmax(0,1fr) auto 40px;align-items:center;margin:0 12px 8px;border-radius:16px;flex:none}
-#restgo{text-align:left;padding:9px 0 9px 16px;display:grid;gap:1px}#restgo>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#restn{font-weight:600;font-size:16px;line-height:1.25}
-#rest small{font-size:13px;line-height:1.35;color:#41587c;display:block}#restt{text-align:center;padding:0 2px 0 12px;min-width:66px}#rest span{font-size:27px;line-height:1.05;display:block}
-#restx{display:grid;place-items:center;height:100%}#restx svg{width:14px;height:14px;stroke:#41587c;stroke-width:2.500;stroke-linecap:round;fill:none}
 .cardio select{margin:12px 0 10px}.cset{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 54px;gap:6px}
 .ctog{background:var(--field);border-radius:14px;font-weight:600;min-height:52px}.ctog.run{background:var(--ink);color:var(--dark)}
 .cardio .ok svg{display:block;stroke:var(--mute)}.cardio.on .ok svg{stroke:#fff}.cardio #ctime{font-size:21px}.cardio .cnt{flex:none}
 #pmsg:not(:empty),#sperrm:not(:empty){margin-top:10px}
-#rest.um{background:var(--pri);color:#fff}#rest.um small{color:#ffe4d8}#rest.um #restx svg{stroke:#fff}
+
 .offd{padding:12px 16px;background:none}.offr{display:flex;justify-content:space-between;align-items:center;gap:12px}.offr b{font-weight:600}.offr .link{flex:none}
 .opts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}.opts button{background:var(--field);border-radius:99px;padding:0 16px;font-weight:600;font-size:15px}
 .step output{flex:1;display:grid;place-items:center;font:600 21px/1 var(--sys)}
@@ -232,7 +228,7 @@ html,body{height:100dvh}
 </div></section>
 </main>
 <div id="stat" aria-live="polite" hidden></div>
-<div id="rest" hidden><button type="button" id="restgo"><b id="restn"></b><small id="rests"></small><small id="restd"></small></button><div id="restt"><small id="restl">Pause</small><span id="pause"></span><small id="goal"></small></div><button type="button" id="restx" aria-label="Anzeige schließen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button></div>
+
 <dialog id="pk" aria-labelledby="pkt"><div class="pkh"><div><h2 id="pkt">Übung tauschen</h2><p class="mute" id="pks"></p></div><button type="button" id="pkx" aria-label="Schließen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button></div><input id="pkq" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" placeholder="Suchen oder eigene eingeben" aria-label="Übung suchen oder eigene eingeben"><div id="pkl"></div></dialog>
 <nav id="nav"><button type="button" data-t="training"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6v12M17 6v12M3.500 9v6M20.500 9v6M7 12h10"/></svg>Training</button><button type="button" data-t="verlauf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l5-6 4 3 7-9M15 6h5v5"/></svg>Verlauf</button><button type="button" data-t="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Plan</button></nav>
 <div id="wrap" role="dialog" aria-modal="true" aria-label="Jahresrückblick" hidden><div id="wstage"></div><h2 class="sr" id="wsay" tabindex="-1"></h2><button type="button" class="sr" id="wprev">Zurück</button><button type="button" class="sr" id="wnext">Weiter</button><div class="wtop"><div class="segs" id="segs" aria-hidden="true"></div><button type="button" id="wx" aria-label="Schließen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button></div><p id="wmsg" aria-live="polite"></p><div id="wpick" role="group" aria-label="Design" hidden></div><div class="wnav"><button type="button" class="q" id="wlook" aria-expanded="false">Design</button><button type="button" id="wshare">Teilen</button></div></div>
@@ -476,7 +472,7 @@ function marks(){const x=exOf(D.open),c=x&&card(x.id);if(!c)return;const b=S.get
 /* Lange Namen werden kleiner statt zweizeilig */
 function fitName(){const h=$('dayname');h.style.fontSize='';if(h.clientWidth&&h.scrollWidth>h.clientWidth)h.style.fontSize=Math.max(20,Math.floor(40*h.clientWidth/h.scrollWidth))+'px'}
 addEventListener('resize',fitName);document.fonts?.ready.then(fitName);
-function hero(){tick();
+function hero(){
   const b=S.get(sid())?.body||bodyAt(D.date),L=[];let v=0,done=0;
   for(const x of exList())D.rows[x.id].forEach((r,i)=>{const q=vol(x.mode,r,b);if(r.ok){v+=q;done++}L.push({q,ok:r.ok,id:x.id+i})});
   $('vol').textContent=nf(v);$('cmp').textContent=done+' / '+L.length;
@@ -546,7 +542,7 @@ $('exs').addEventListener('click',e=>{
   const el=b.closest('.set'),i=+el.dataset.i,r=R[i];
   if(a==='ok'){
     const leer=(x.mode==='one'||x.mode==='pair')&&!r.w&&!curDay()?.ex.some(q=>q.id===id);if(!r.ok&&(!(r.r>0&&r.w>=0)||leer)){el.classList.add('bad');if(leer)el.querySelector('input[data-f=w]').focus();return}
-    r.ok=!r.ok;if(r.ok){lastSet=Date.now();store.set('tl-pause',lastSet);banOff=false;fresh=id+i}
+    r.ok=!r.ok;if(r.ok){lastSet=Date.now();store.set('tl-pause',lastSet);fresh=id+i}
     saveSession();drawWeek();
     if(r.ok&&full(id)){D.open=nextOpen(id);redraw(id);if(D.open){redraw(D.open);card(D.open).scrollIntoView({block:'nearest'})}}
     else{el.classList.toggle('on',r.ok);b.setAttribute('aria-pressed',r.ok);const n=R.filter(r=>r.ok).length;c.classList.toggle('done',n===R.length);c.querySelector('.cnt').textContent=n+'/'+R.length}
@@ -568,20 +564,13 @@ const jump=s=>{if(!plan)return;work=null;touched=s!==today();D.open=undefined;op
 $('week').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)jump(b.dataset.go)});
 $('today').addEventListener('click',()=>jump(today()));
 $('days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){const o=sid(),n=D.date+'_'+b.dataset.d,x=S.get(o);if(o!==n&&(x?x.cardio&&!nSets(x)&&!x.note:cd[o])&&!S.get(n)?.cardio){if(cd[o]){cd[n]=cd[o];delete cd[o];store.set('tl-cardio',cd)}if(x){const c=x.cardio;put('sessions/'+o,null);open(D.date,b.dataset.d);D.cardio=c;saveSession()}}open(D.date,b.dataset.d);drawTraining()}});
-/* Banner zum laufenden Training: jetzige Uebung, Pause seit dem letzten Satz, was danach kommt */
-let banOff=false;
-const banner=()=>tab!=='training'||banOff?null:lauf();
+/* Stand des laufenden Trainings fuer die Mitteilung: jetzige Uebung, naechster Satz, was danach kommt */
 function lauf(){
   if(!plan||!D||D.date!==today()||resting())return null;
   const L=exList().filter(x=>D.rows[x.id]),open=L.filter(x=>!full(x.id));if(!open.length||!L.some(x=>doneN(x.id)))return null;
   const x=open.find(x=>x.id===D.open)||open[0],k=L.indexOf(x),n=[...L.slice(k+1),...L.slice(0,k)].find(y=>!full(y.id)),R=D.rows[x.id],i=R.findIndex(r=>!r.ok);
   return{x,n,t:'Satz '+(i+1)+' von '+R.length+(R[i].w||x.mode==='reps'||x.mode==='bw'?', '+setTxt(x.mode,R[i]):'')}}
-function tick(){
-  const ct=$('ctime');if(ct&&D)ct.textContent=clock(cSec(cSt()));
-  const b=banner();$('rest').hidden=!b;if(!b)return;
-  const set=(i,t)=>{if($(i).textContent!==t)$(i).textContent=t};set('restn',b.x.name);set('rests',b.t);set('restd',b.n?'Danach '+b.n.name:'Letzte Übung');
-  const s=Math.max(0,Math.floor((Date.now()-lastSet)/1000)),on=!!lastSet&&s<900,g=plan.rest||0,um=on&&g>0&&s>=g;$('restt').hidden=!on;$('rest').classList.toggle('um',um);if(!on)return;
-  set('pause',Math.floor(s/60)+':'+p2(s%60));set('goal',g&&!um?'von '+Math.floor(g/60)+':'+p2(g%60):'');set('restl',um?'Pause um':'Pause')}
+function tick(){const ct=$('ctime');if(ct&&D)ct.textContent=clock(cSec(cSt()))}
 /* Sperrbildschirm: beim Sperren oder Verlassen eine stille Mitteilung mit dem Stand. Nichts verlaesst das Geraet */
 let reg=null,notT=0;const NOT=!!window.LOGBUCH_APP&&'Notification'in window&&'serviceWorker'in navigator;
 if(NOT)navigator.serviceWorker.ready.then(r=>{reg=r;if(!document.hidden)weg()}).catch(()=>{});
@@ -597,9 +586,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)sperr();els
 async function sperrSetzen(an){
   let m='';if(an){try{const e=await Notification.requestPermission();if(e!=='granted'){an=false;m='Mitteilungen sind nicht erlaubt. Du kannst sie in den iPhone-Einstellungen unter Mitteilungen, Training einschalten.'}else{reg??=await navigator.serviceWorker.ready;await zeig('So sieht es aus','Übung, Pausenende und was danach kommt');m='Eine Probe ist gerade gekommen. Hake im Training einen Satz ab und sperre dann das Handy.'}}catch{an=false;m='Mitteilungen gehen auf diesem Gerät nicht.'}}else weg();
   store.set('tl-sperr',an);if($('sperrs')){for(const q of $('sperrs').children)q.setAttribute('aria-pressed',(q.dataset.v==='1')===an);$('sperrm').textContent=m}}
-$('restgo').addEventListener('click',()=>{const b=banner();if(!b)return;if(D.open!==b.x.id){const o=D.open;D.open=b.x.id;if(o)redraw(o);redraw(b.x.id)}card(b.x.id).scrollIntoView({block:'start',behavior:'smooth'})});
 setInterval(tick,1000);
-$('restx').addEventListener('click',()=>{banOff=true;tick()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;flush();const t=today();if(plan&&D&&!touched&&D.date!==t)jump(t)});
 
 /* Diagramme */
@@ -910,7 +897,7 @@ let openW=null,replan=false;
 const restCard=w=>{const o=openW===w,ch=(src,t)=>`<button type="button" data-a="mk" data-src="${esc(src)}">${esc(t)}</button>`;return `<div class="card offd" data-wd="${w}"><div class="offr"><span><b>${WDL[w]}</b><br><span class="mute">Ruhetag</span></span><button type="button" class="link" data-a="plus" aria-expanded="${o}">${o?'Abbrechen':'Training anlegen'}</button></div>${o?`<div class="opts">${ch('','Leer anlegen')}${(plan.off||[]).map(d=>ch(d.key,d.name+' zurückholen')).join('')}${plan.days.map(d=>ch(d.key,'Kopie von '+d.name)).join('')}</div>`:''}</div>`};
 const restTxt=v=>v?Math.floor(v/60)+':'+p2(v%60)+' min':'Ohne';
 const sperrHtml=()=>!APP?'':`<div class="card"><h2>Sperrbildschirm</h2><p class="mute" style="margin:6px 0 12px">${NOT?'Sperrst du beim Training das Handy, erscheint eine Mitteilung mit Übung, Pausenende und nächster Übung.':'Mitteilungen gehen erst ab iOS 16.4 und nur in der App vom Home-Bildschirm.'}</p>${NOT?`<div class="seg" id="sperrs">${[[1,'An'],[0,'Aus']].map(([v,t])=>`<button type="button" data-a="sperr" data-v="${v}" aria-pressed="${sperrAn()===!!v}">${t}</button>`).join('')}</div><p class="mute" id="sperrm" aria-live="polite"></p>`:''}</div>`;
-const restHtmlP=()=>`<div class="card"><h2>Pause zwischen Sätzen</h2><p class="mute" style="margin:6px 0 12px">Nach jedem abgehakten Satz läuft die Zeit. Ist deine Pause um, wird die Anzeige orange.</p><div class="step"><button type="button" data-a="rest" data-s="-15" aria-label="Pause verkürzen">−</button><output id="prest">${restTxt(plan.rest)}</output><button type="button" data-a="rest" data-s="15" aria-label="Pause verlängern">+</button></div></div>`;
+const restHtmlP=()=>`<div class="card"><h2>Pause zwischen Sätzen</h2><p class="mute" style="margin:6px 0 12px">In der Mitteilung auf dem Sperrbildschirm steht dann, bis wann deine Pause geht.</p><div class="step"><button type="button" data-a="rest" data-s="-15" aria-label="Pause verkürzen">−</button><output id="prest">${restTxt(plan.rest)}</output><button type="button" data-a="rest" data-s="15" aria-label="Pause verlängern">+</button></div></div>`;
 /* Trainingstag anlegen, zurueckholen oder kopieren */
 function makeDay(w,src){
   const off=plan.off||[],k=off.findIndex(d=>d.key===src),from=plan.days.find(d=>d.key===src);let d;
