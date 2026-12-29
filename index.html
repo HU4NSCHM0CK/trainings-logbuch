@@ -123,6 +123,7 @@ svg.ch text{fill:var(--mute)}
 @media(max-width:359px){.acts{grid-template-columns:1fr 1fr}.set .step button{flex-basis:28px}.set .step input{font-size:17px}}
 #rest{background:var(--ink);color:var(--dark);display:flex;justify-content:space-between;align-items:center;padding:0 10px 0 20px;margin:0 12px 8px;border-radius:16px;font-weight:600;flex:none}
 #rest span{font-size:28px;line-height:1;margin-left:10px;vertical-align:-3px}#rest button{padding:0 10px;color:#41587c}
+#pmsg:not(:empty){margin-top:10px}
 #goal{font-size:15px;font-weight:600;color:#41587c;margin-left:8px}
 #rest.um{background:var(--pri);color:#fff}#rest.um button{color:#fff}
 .offd{padding:12px 16px;background:none}.offr{display:flex;justify-content:space-between;align-items:center;gap:12px}.offr b{font-weight:600}.offr .link{flex:none}
@@ -213,14 +214,15 @@ html,body{height:100dvh}
 <section id="t-plan" hidden><div class="w">
   <h1>Plan</h1>
   <p class="mute">Tippe eine Übung an, um sie zu ändern. Tage ohne Training sind Ruhetage, dort kannst du jederzeit eins anlegen.</p>
+  <div class="card" id="pout" hidden><h3>Plan weitergeben</h3><p class="mute" style="margin:4px 0 12px">Als Text mit letzten Werten, Änderungen und Notizen, zum Beispiel für Claude. Den neuen Plan liest du hier wieder ein.</p><div class="row"><button type="button" class="btn" id="pshare">Teilen</button><button type="button" class="btn q" id="pcopy">Kopieren</button><button type="button" class="btn q" id="pread" hidden>Einlesen</button></div><p class="mute" id="pmsg" aria-live="polite"></p></div>
   <div id="plan" style="display:grid;gap:12px;grid-template-columns:minmax(0,1fr)"></div>
   <div class="card"><h2>Daten</h2>
     <p id="dinfo" class="mute" style="margin-top:6px"></p>
     <div class="row" style="margin-top:12px"><button type="button" class="btn" id="dsave" hidden>Sicherung speichern</button><button type="button" class="btn q" id="dcopy">Daten kopieren</button></div>
-    <div id="dinbox" hidden><h3 style="margin-top:24px">Daten einlesen</h3><p class="mute" style="margin:6px 0 10px">Kopierten Text einfügen oder eine Sicherungsdatei wählen. Einträge vom selben Tag werden ersetzt.</p>
+    <div id="dinbox" hidden><h3 style="margin-top:24px">Daten einlesen</h3><p class="mute" style="margin:6px 0 10px">Kopierten Text oder eine ganze Chat-Antwort mit neuem Plan einfügen, oder eine Sicherungsdatei wählen. Einträge vom selben Tag werden ersetzt.</p>
       <textarea id="dtext" aria-label="Kopierte Daten" autocomplete="off" spellcheck="false"></textarea>
       <div class="row" style="margin-top:8px"><button type="button" class="btn" id="dload">Einlesen</button><label class="btn q" style="display:inline-flex;align-items:center;cursor:pointer;position:relative">Datei wählen<input type="file" id="dfile" accept=".json,application/json,text/plain" style="position:absolute;width:1px;height:1px;opacity:0;min-height:0;padding:0"></label></div></div>
-    <p id="dmsg" aria-live="polite" style="margin-top:10px"></p></div>
+    <p id="dmsg" aria-live="polite" style="margin-top:10px"></p><button type="button" class="link" id="dundo" hidden>Vorherigen Plan zurückholen</button></div>
 </div></section>
 </main>
 <div id="stat" aria-live="polite" hidden></div>
@@ -342,12 +344,13 @@ function backEx(pid){
   else{let at=0;for(const q of P.slice(0,k)){const j=l.findIndex(y=>y.id===q.id||y.alt===q.id);if(j>=0)at=Math.max(at,j+1)}l.splice(at,0,x)}
   relist(l,pid);
 }
-function adjHtml(){
-  const A=dayAdj();if(!A)return'';const l=exList(),R=[];
-  for(const x of curDay()?.ex||[]){const h=l.find(q=>q.id===x.id),a=l.find(q=>q.alt===x.id);let t='';
+function devs(P,l){const R=[];
+  for(const x of P){const h=l.find(q=>q.id===x.id),a=l.find(q=>q.alt===x.id);let t='';
     if(!h)t=a?'getauscht gegen '+a.name:'ausgelassen';else if(+h.sets!==+x.sets)t=h.sets+' statt '+x.sets+(+x.sets===1?' Satz':' Sätze');
-    if(t)R.push(`<div class="adj"><span><b>${esc(x.name)}</b><br><span class="mute">${esc(t)}</span></span><button type="button" class="link" data-back="${esc(x.id)}">Zurück</button></div>`)}
-  return R.length?`<div class="card"><h3>Für diesen Tag angepasst</h3><p class="mute" style="margin:3px 0 10px">Dein Plan bleibt, wie er ist.</p>${R.join('')}</div>`:''}
+    if(t)R.push([x,t])}return R}
+function adjHtml(){
+  const R=dayAdj()?devs(curDay()?.ex||[],exList()):[];
+  return R.length?`<div class="card"><h3>Für diesen Tag angepasst</h3><p class="mute" style="margin:3px 0 10px">Dein Plan bleibt, wie er ist.</p>${R.map(([x,t])=>`<div class="adj"><span><b>${esc(x.name)}</b><br><span class="mute">${esc(t)}</span></span><button type="button" class="link" data-back="${esc(x.id)}">Zurück</button></div>`).join('')}</div>`:''}
 
 /* Uebungskatalog zum Ausweichen: Gruppe, Erkennung am Namen, Vorschlaege mit Zaehlweise */
 const GRP=[
@@ -821,7 +824,7 @@ function makeDay(w,src){
 function freeDay(i){const d=plan.days.splice(i,1)[0];if(d.ex.length||logs().some(l=>l.day===d.key))(plan.off??=[]).push(d);reorder()}
 function reorder(){plan.days.sort((a,b)=>a.wd-b.wd);openP=null;openW=null;replan=true}
 function drawPlan(){
-  dataInfo();
+  dataInfo();$('pout').hidden=!plan;$('pread').hidden=!APP;$('dundo').hidden=!store.get('tl-plan-alt');
   if(!plan){$('plan').innerHTML='<div class="card empty" style="padding:20px"><h2>Noch kein Plan</h2><p class="mute">Lege vier Trainingstage an oder lies unten deine Daten ein.</p><button type="button" class="btn" data-a="new">Plan anlegen</button></div>';return}
   const dayCard=(d,i)=>`<div class="card" data-day="${i}"><div class="row" style="flex-wrap:nowrap;margin-bottom:12px"><select data-k="wd" id="d${i}w" style="flex:0 0 76px" aria-label="Wochentag">${WD.map((w,k)=>`<option value="${k}"${k===d.wd?' selected':''}>${w}</option>`).join('')}</select><input data-k="dn" id="d${i}n" autocomplete="off" value="${esc(d.name)}" aria-label="Name des Tages" style="font-weight:600"></div>${d.ex.map((x,j)=>{const o=openP===i+'-'+j;return `<div data-ex="${j}"><button type="button" class="pr0" data-a="edit" aria-expanded="${o}">${esc(x.name)}<span>${esc(exLine(x))}</span>${CHEV}</button>${o?editor(x,i,j):''}</div>`}).join('')}<button type="button" class="btn q" data-a="add" style="margin-top:10px;width:100%">Übung hinzufügen</button>${plan.days.length>1?'<button type="button" class="link" data-a="free" style="margin-top:8px">Zum Ruhetag machen</button>':''}</div>`;
   $('plan').innerHTML=WD.map((_,w)=>plan.days.map((d,i)=>d.wd===w?dayCard(d,i):'').join('')||restCard(w)).join('')+restHtmlP()+`<div class="card"><h2>Gewichtsweste</h2><p class="mute" style="margin:6px 0 10px">Startwert für die letzte Woche im Monat. Beim Training stellst du das Zusatzgewicht frei ein, und nächstes Mal wird dein letzter Wert vorgeschlagen.</p><input id="pv" data-k="vest" inputmode="decimal" autocomplete="off" value="${val(plan.vest||0)}" aria-label="Weste in kg"></div>`;
@@ -847,8 +850,14 @@ $('plan').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!
 /* Daten sichern und einlesen */
 const APP=!!window.LOGBUCH_APP;
 const dump=()=>JSON.stringify({logbuch:1,docs:Object.fromEntries([...(plan?[['plan/current',plan]]:[]),...[...K].map(([i,v])=>['weights/'+i,v]),...[...S].map(([i,v])=>['sessions/'+i,v])])});
+/* Der Datenblock darf mitten in einer Chat-Antwort stehen, auch mit typografischen Anfuehrungszeichen */
+function block(t){
+  t=String(t).replace(/\u00a0/g,' ');const cut=t=>{const i=t.search(/\{\s*"logbuch"/);if(i<0)throw 0;for(let k=i,n=0,q=false;k<t.length;k++){const c=t[k];if(q){if(c==='\\')k++;else if(c==='"')q=false}else if(c==='"')q=true;else if(c==='{')n++;else if(c==='}'&&!--n)return t.slice(i,k+1)}throw 0};
+  try{const b=cut(t);JSON.parse(b);return b}catch{return cut(t.replace(/[„“”]/g,'"'))}}
 function check(t){
-  const j=JSON.parse(t),o={},N=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0,T=v=>v===undefined||(typeof v==='string'&&v.length<3000),dt=/^\d{4}-\d\d-\d\d$/,id=/^[\w-]{1,60}$/,X=x=>!!x&&id.test(x.id)&&!!MODES[x.mode]&&N(x.w)&&N(+x.sets)&&T(x.name)&&T(x.reps)&&T(x.vestReps)&&(x.alt===undefined||id.test(x.alt)),DY=d=>!!d&&id.test(d.key)&&d.wd>=0&&d.wd<7&&T(d.name)&&Array.isArray(d.ex)&&d.ex.every(X);
+  const j=JSON.parse(block(t)),pl=j?.docs?.['plan/current'];
+  if(pl&&Array.isArray(pl.days)){pl.vest??=0;for(const d of[...pl.days,...(Array.isArray(pl.off)?pl.off:[])])for(const x of d?.ex||[]){x.w=+(x.w??0);x.sets=+x.sets;x.reps=String(x.reps??'');if(x.vestReps!==undefined)x.vestReps=String(x.vestReps??'')}}
+  const o={},N=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0,T=v=>v===undefined||(typeof v==='string'&&v.length<3000),dt=/^\d{4}-\d\d-\d\d$/,id=/^[\w-]{1,60}$/,X=x=>!!x&&id.test(x.id)&&!!MODES[x.mode]&&N(x.w)&&N(+x.sets)&&T(x.name)&&T(x.reps)&&T(x.vestReps)&&(x.alt===undefined||id.test(x.alt)),DY=d=>!!d&&id.test(d.key)&&d.wd>=0&&d.wd<7&&T(d.name)&&Array.isArray(d.ex)&&d.ex.every(X);
   if(j?.logbuch!==1||typeof j.docs!=='object')throw 0;
   for(const[k,v]of Object.entries(j.docs)){const[c,i]=k.split('/');let ok=!!v&&id.test(i);
     if(c==='plan')ok=i==='current'&&N(v.vest)&&Array.isArray(v.days)&&v.days.length>0&&v.days.every(DY)&&(v.off===undefined||(Array.isArray(v.off)&&v.off.every(DY)))&&(v.rest===undefined||N(v.rest));
@@ -857,12 +866,44 @@ function check(t){
     else ok=false;
     if(!ok)throw 0;o[k]=v}
   if(!Object.keys(o).length)throw 0;return o}
+/* Vorigen Plan aufheben. Tage, die im neuen fehlen, aber schon Einheiten haben, werden beiseitegelegt */
+function keepOld(v){
+  if(!plan)return v;store.set('tl-plan-alt',plan);v=JSON.parse(JSON.stringify(v));v.rest??=plan.rest||0;
+  const da=new Set([...v.days,...(v.off||[])].map(d=>d.key)),mehr=known().filter(d=>!da.has(d.key)&&((plan.off||[]).includes(d)||logs().some(l=>l.day===d.key)));
+  if(mehr.length)v.off=[...(v.off||[]),...mehr];v.days.sort((a,b)=>a.wd-b.wd);return v}
+$('dundo').addEventListener('click',()=>{const alt=store.get('tl-plan-alt');if(!alt)return;store.set('tl-plan-alt',plan);plan=alt;savePlan();openP=null;D=null;touched=false;open(today(),dayFor(today()));drawPlan();$('dmsg').textContent='Der vorherige Plan ist wieder da. Noch einmal tippen wechselt zurück.'});
 function take(t){
-  let o;try{o=check(t)}catch{$('dmsg').textContent='Das sind keine vollständigen Logbuch-Daten. Kopiere sie bitte noch einmal ganz.';return}
-  for(const[k,v]of Object.entries(o)){if(k==='plan/current')plan=JSON.parse(JSON.stringify(v));put(k,v)}
+  let o;try{o=check(t)}catch{$('dmsg').textContent='Darin steckt kein vollständiger Datenblock. Kopiere bitte den ganzen Text, bei einem neuen Plan mit dem Codeblock.';return}
+  for(let[k,v]of Object.entries(o)){if(k==='plan/current'){v=keepOld(v);plan=JSON.parse(JSON.stringify(v))}put(k,v)}
   if(plan){touched=false;D=null;open(today(),dayFor(today()))}
-  $('dtext').value='';drawPlan();const n=Object.keys(o).filter(k=>k.startsWith('sessions/')).length;$('dmsg').textContent='Eingelesen: '+(o['plan/current']?'dein Plan, ':'')+n+' Trainingseinträge und '+Object.keys(o).filter(k=>k.startsWith('weights/')).length+' Körpergewichte.'}
+  openP=null;$('dtext').value='';drawPlan();if(Object.keys(o).length===1&&o['plan/current']){$('dmsg').textContent='Neuer Plan eingelesen. Deine Einträge sind unverändert.';return}const n=Object.keys(o).filter(k=>k.startsWith('sessions/')).length;$('dmsg').textContent='Eingelesen: '+(o['plan/current']?'dein Plan, ':'')+n+' Trainingseinträge und '+Object.keys(o).filter(k=>k.startsWith('weights/')).length+' Körpergewichte.'}
 function dataInfo(){const l=store.get('tl-backup');$('dinfo').textContent=APP?'Alles liegt nur auf diesem iPhone. '+(l?'Letzte Sicherung: '+dshort(l)+'.':'Du hast noch keine Sicherung.')+' Sichere etwa einmal im Monat, denn beim Löschen der App sind die Daten weg.':'Kopiert Plan und Einträge, damit du sie in der Offline-App einlesen kannst.';$('dsave').hidden=$('dinbox').hidden=!APP}
+/* Plan zum Weitergeben: oben lesbar, unten der Datenblock zum Wiedereinlesen */
+function planText(){
+  const jahr=today().slice(0,4),dm=d=>day(d).toLocaleDateString('de-DE',{day:'numeric',month:'numeric',...(d.slice(0,4)===jahr?{}:{year:'numeric'})}),seit=iso(add(new Date(),-42)),kg=bodyAt(today()),free=WDL.filter((_,w)=>!plan.days.some(d=>d.wd===w)),o=[];
+  o.push('Mein Trainingsplan, Stand '+new Date().toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'}));
+  if(kg)o.push('Körpergewicht: '+nf(kg,1)+' kg');
+  for(const d of plan.days){o.push('',WDL[d.wd]+': '+d.name);
+    for(const x of d.ex){const la=all().filter(q=>q.ex?.[x.id]).slice(-3).reverse();
+      o.push('- '+x.name+': '+x.sets+' × '+x.reps+(x.mode==='reps'?'':x.mode==='bw'?', Körpergewicht'+(x.w?' +'+nf(x.w,2)+' kg':'')+(x.vestReps?' (mit Weste '+x.vestReps+')':''):', '+nf(x.w||0,2)+' kg'+(x.mode==='pair'?' je Seite':'')));
+      if(la.length)o.push('  Zuletzt: '+la.map(q=>dm(q.date)+(q.kind==='stand'?' (Richtwert) ':' ')+setsTxt(q.ex[x.id].mode,q.ex[x.id].sets)).join(' | '))}
+    if(!d.ex.length)o.push('- noch keine Übungen')}
+  if(all().some(q=>q.kind==='stand'))o.push('','Richtwert heißt: bester Satz aus meinen Profilen, keine geloggte Einheit.');
+  o.push('','Ruhetage: '+(free.join(', ')||'keine'));
+  if(plan.rest)o.push('Pause zwischen Sätzen: '+restTxt(plan.rest));
+  if(plan.vest)o.push('Gewichtsweste in der letzten Woche im Monat: '+nf(plan.vest,2)+' kg');
+  const A=[],B=[];
+  for(const d of logs().filter(d=>d.date>=seit)){const P=known().find(q=>q.key===d.day)?.ex||[],t=d.adj?[...devs(P,d.adj).map(([x,t])=>x.name+' '+t),...d.adj.filter(q=>!q.alt&&!P.some(x=>x.id===q.id)).map(q=>'zusätzlich '+q.name)]:[];
+    if(t.length)A.push('- '+dm(d.date)+' '+d.dayName+': '+t.join(', '));if(d.note)B.push('- '+dm(d.date)+' '+d.dayName+': '+d.note)}
+  if(A.length)o.push('','Beim Training spontan geändert (letzte 6 Wochen)',...A);
+  if(B.length)o.push('','Notizen (letzte 6 Wochen)',...B);
+  o.push('','Für die KI: Der Block unten ist derselbe Plan als Daten für meine Trainings-App. Wenn du den Plan änderst, gib mir den ganzen Block angepasst in einem Codeblock zurück. Behalte key und id bei bestehenden Tagen und Übungen, neue bekommen eine eigene kurze id aus Buchstaben und Ziffern. wd: 0 = Montag bis 6 = Sonntag, je Wochentag höchstens ein Training. mode: one = Last zählt einfach, pair = Last je Hantel oder Seite, bw = Körpergewicht plus Zusatzlast, reps = nur Wiederholungen. sets und w sind Zahlen (w in kg), reps ist Text. rest ist die Pause in Sekunden, off sind beiseitegelegte Trainings.','',JSON.stringify({logbuch:1,docs:{'plan/current':plan}}));
+  return o.join('\n')}
+const pmsg=t=>$('pmsg').textContent=t;
+async function planCopy(){try{await navigator.clipboard.writeText(planText());pmsg('Kopiert. Füge den Text jetzt im Chat ein.')}catch{pmsg('Kopieren wurde vom Browser abgelehnt.')}}
+$('pcopy').addEventListener('click',planCopy);
+$('pshare').addEventListener('click',async()=>{if(!navigator.share)return planCopy();try{await navigator.share({text:planText()});pmsg('Geteilt.')}catch(e){if(e?.name!=='AbortError')pmsg('Teilen ging nicht. Nimm „Kopieren“.')}});
+$('pread').addEventListener('click',()=>{$('dinbox').scrollIntoView({block:'start'});$('dtext').focus({preventScroll:true})});
 const saved=t=>{store.set('tl-backup',iso(new Date()));dataInfo();$('dmsg').textContent=t};
 $('dcopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(dump());saved('Kopiert. '+(APP?'Füge den Text zum Beispiel in eine Notiz ein.':'Öffne jetzt die App und füge den Text dort unter Plan, Daten einlesen ein.'))}catch{$('dmsg').textContent='Kopieren wurde vom Browser abgelehnt.'}});
 $('dsave').addEventListener('click',async()=>{const f=new File([dump()],'trainings-logbuch-'+iso(new Date())+'.json',{type:'application/json'});
